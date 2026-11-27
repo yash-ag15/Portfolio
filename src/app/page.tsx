@@ -1,69 +1,145 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { AsciiPortrait } from "@/components/AsciiPortrait";
+import { LocalTime } from "@/components/ContactLinks";
+import { Cursor } from "@/components/Cursor";
+import { Header } from "@/components/Header";
+import { Magnetic } from "@/components/Magnetic";
+import { ProjectList } from "@/components/ProjectList";
+import { RubberText } from "@/components/RubberText";
+import { ContactList, SocialIcons } from "@/components/Socials";
+import { Terminal } from "@/components/Terminal";
+import { Timeline } from "@/components/Timeline";
+import { site } from "@/data/site";
+
+const fullName = `${site.name.first} ${site.name.last}`;
+const NAME_BASE = { wdth: 100, wght: 650 };
+const NAME_PEAK = { wdth: 150, wght: 900 };
+
+function Section({
+  id,
+  title,
+  meta,
+  children,
+}: {
+  id: string;
+  title: string;
+  meta?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} className="section" aria-labelledby={`${id}-title`}>
+      <div className="section-head">
+        <h2 id={`${id}-title`}>{title}</h2>
+        {meta && <span className="section-meta">{meta}</span>}
+      </div>
+      {children}
+    </section>
+  );
+}
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <Cursor />
+      <a href="#about" className="skip-link">
+        Skip to content
+      </a>
+      <Header name={fullName} />
+
+      <main id="top" className="page">
+        <section className="intro" aria-label="Introduction">
+          <div className="intro-top">
+            <figure className="portrait-wrap">
+              <AsciiPortrait src={site.photo} alt={`Portrait of ${fullName}`} />
+              <figcaption>Hover to see the real me</figcaption>
+            </figure>
+
+            <div className="intro-id">
+              <RubberText as="h1" lines={[fullName]} className="name" base={NAME_BASE} peak={NAME_PEAK} radius={150} />
+              <p className="role">
+                {site.role} in {site.location}
+              </p>
+              <p className="status">
+                <span className="status-dot" aria-hidden="true" />
+                {site.status}
+              </p>
+              <SocialIcons email={site.email} socials={site.socials} />
+            </div>
+          </div>
+
+          <p className="intro-text">{site.intro}</p>
+
+          <div className="actions">
+            <Magnetic>
+              <a className="button button-solid" href="#contact">
+                Get in touch
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a className="button" href={site.resume} download>
+                Download resume
+              </a>
+            </Magnetic>
+          </div>
+        </section>
+
+        <Section id="about" title="About">
+          <div className="prose">
+            {site.about.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+          <dl className="facts">
+            {site.facts.map((f) => (
+              <div key={f.label}>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        <Section id="work" title="Work" meta={`${site.projects.length} projects`}>
+          <ProjectList projects={site.projects} />
+        </Section>
+
+        <Section id="experience" title="Experience">
+          <Timeline jobs={site.experience} />
+        </Section>
+
+        <Section id="skills" title="Skills">
+          <div className="skills">
+            {site.stack.map((g) => (
+              <div key={g.group} className="skill-group">
+                <h3>{g.group}</h3>
+                <ul className="chips">
+                  {g.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="terminal" title="Terminal" meta="Type 'help' to start">
+          <Terminal site={site} user={site.name.first} />
+        </Section>
+
+        <Section id="contact" title="Contact">
+          <p className="contact-lead">
+            Have a role, a project, or just a question? My inbox is open, and I usually reply within a day.
           </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <ContactList email={site.email} socials={site.socials} />
+        </Section>
       </main>
-    </div>
+
+      <footer className="footer">
+        <p>© {fullName}</p>
+        <p>
+          {site.location}, <LocalTime timezone={site.timezone} />
+        </p>
+        <a href="#top">Back to top</a>
+      </footer>
+    </>
   );
 }
