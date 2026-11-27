@@ -20,7 +20,7 @@ export default function ProjectsPage() {
       <ScrollReveal />
 
       <main className="page projects-page">
-        <Link href="/#work" className="back">
+        <Link href="/#projects" className="back">
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
             <path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" strokeWidth="1.5" />
           </svg>
@@ -50,7 +50,7 @@ export default function ProjectsPage() {
               <div className="card-head">
                 <h2>{p.name}</h2>
                 {i === 0 && <span className="card-badge">Featured</span>}
-                <span className="card-year">{p.year}</span>
+                {p.year && <span className="card-year">{p.year}</span>}
               </div>
               <p className="card-summary">{p.summary}</p>
               <ProjectDetails project={p} />
@@ -60,9 +60,11 @@ export default function ProjectsPage() {
       </main>
 
       <footer className="footer">
-        <p>© {fullName}</p>
-        <span />
-        <Link href="/">Back to home</Link>
+        <div className="footer-bottom">
+          <p>© {fullName}. Built with Next.js.</p>
+          <span />
+          <Link href="/">Back to home</Link>
+        </div>
       </footer>
     </>
   );

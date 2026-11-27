@@ -5,11 +5,13 @@ import {
   siDrizzle,
   siGit,
   siGithub,
+  siGooglegemini,
   siJavascript,
   siNextdotjs,
   siNodedotjs,
   siOllama,
   siOpenjdk,
+  siPosthog,
   siPostgresql,
   siPostman,
   siPrisma,
@@ -48,6 +50,9 @@ const BRANDS: Record<string, Brand> = {
   "Tailwind CSS": siTailwindcss,
   Prisma: siPrisma,
   Vite: siVite,
+  "Gemini Embeddings": siGooglegemini,
+  Gemini: siGooglegemini,
+  PostHog: siPosthog,
 };
 
 // Line icons for skills that have no logo. Optional colour per icon.

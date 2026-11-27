@@ -1,15 +1,18 @@
 import Image from "next/image";
+import { Achievements } from "@/components/Achievements";
 import { LocalTime } from "@/components/ContactLinks";
+import { FeaturedProject } from "@/components/FeaturedProject";
 import { Header } from "@/components/Header";
 import { Magnetic } from "@/components/Magnetic";
-import { ProjectList } from "@/components/ProjectList";
 import { RubberText } from "@/components/RubberText";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { SectionIcon, type SectionIconName } from "@/components/SectionIcon";
 import { SkillIcon } from "@/components/SkillIcon";
-import { ContactList, SocialIcons } from "@/components/Socials";
+import { ContactPanel, SocialIcons } from "@/components/Socials";
 import { Terminal } from "@/components/Terminal";
 import { Timeline } from "@/components/Timeline";
 import { site } from "@/data/site";
+import { initials } from "@/lib/initials";
 
 const fullName = `${site.name.first} ${site.name.last}`;
 const NAME_BASE = { wdth: 100, wght: 650 };
@@ -18,17 +21,20 @@ const NAME_PEAK = { wdth: 150, wght: 900 };
 function Section({
   id,
   title,
+  icon,
   meta,
   children,
 }: {
   id: string;
   title: string;
+  icon: SectionIconName;
   meta?: string;
   children: React.ReactNode;
 }) {
   return (
     <section id={id} className="section" aria-labelledby={`${id}-title`} data-reveal="">
       <div className="section-head">
+        <SectionIcon name={icon} />
         <h2 id={`${id}-title`}>{title}</h2>
         {meta && <span className="section-meta">{meta}</span>}
       </div>
@@ -80,7 +86,7 @@ export default function Home() {
           </div>
         </section>
 
-        <Section id="about" title="About">
+        <Section id="about" title="About" icon="about">
           <div className="prose">
             {site.about.map((p, i) => (
               <p key={i}>{p}</p>
@@ -96,19 +102,54 @@ export default function Home() {
           </dl>
         </Section>
 
-        <Section id="work" title="Work" meta={`${site.projects.length} projects`}>
-          <ProjectList projects={site.projects} />
+        <Section id="projects" title="Projects" icon="projects" meta={`${site.projects.length} in total`}>
+          <FeaturedProject projects={site.projects} />
         </Section>
 
-        <Section id="experience" title="Experience">
+        <Section id="experience" title="Experience" icon="experience">
           <Timeline jobs={site.experience} />
         </Section>
 
-        <Section id="skills" title="Skills">
+        <Section id="achievements" title="Achievements" icon="achievements">
+          <Achievements items={site.achievements} />
+        </Section>
+
+        <Section id="education" title="Education" icon="education">
+          <ul className="edu-list">
+            {site.education.map((e) => (
+              <li key={e.school} className="edu-card">
+                {e.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="org-logo" src={e.logo} alt={`${e.short || e.school} logo`} />
+                ) : (
+                  <span className="org-badge" aria-hidden="true">
+                    {e.short ? e.short.slice(0, 2) : initials(e.school)}
+                  </span>
+                )}
+                <div className="edu-id">
+                  <h3>{e.school}</h3>
+                  <p>
+                    {e.degree}
+                    {e.grade && <span className="edu-grade">{e.grade}</span>}
+                  </p>
+                </div>
+                <p className="edu-meta">
+                  <span>{e.dates}</span>
+                  <span>{e.location}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="skills" title="Skills" icon="skills" meta={`${site.stack.reduce((n, g) => n + g.items.length, 0)} skills`}>
           <div className="skills">
             {site.stack.map((g) => (
               <div key={g.group} className="skill-group">
-                <h3>{g.group}</h3>
+                <h3>
+                  {g.group}
+                  <span>{g.items.length}</span>
+                </h3>
                 <ul className="chips">
                   {g.items.map((item) => (
                     <li key={item}>
@@ -122,24 +163,39 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="terminal" title="Terminal" meta="Type 'help' to start">
+        <Section id="terminal" title="Terminal" icon="terminal" meta="Type 'help' to start">
           <Terminal site={site} user={site.name.first} />
         </Section>
 
-        <Section id="contact" title="Contact">
-          <p className="contact-lead">
-            Have a role, a project, or just a question? My inbox is open, and I usually reply within a day.
-          </p>
-          <ContactList email={site.email} socials={site.socials} />
+        <Section id="contact" title="Contact" icon="contact">
+          <ContactPanel
+            email={site.email}
+            socials={site.socials}
+            status={site.status}
+            timezone={site.timezone}
+            location={site.location}
+            resume={site.resume}
+          />
         </Section>
       </main>
 
       <footer className="footer">
-        <p>© {fullName}</p>
-        <p>
-          {site.location}, <LocalTime timezone={site.timezone} />
-        </p>
-        <a href="#top">Back to top</a>
+        <div className="footer-top">
+          <div className="footer-id">
+            <p className="footer-name">{fullName}</p>
+            <p className="footer-line">
+              {site.role} building backend and AI products. Based in {site.location}.
+            </p>
+          </div>
+          <SocialIcons email={site.email} socials={site.socials} />
+        </div>
+        <div className="footer-bottom">
+          <p>© {fullName}. Built with Next.js.</p>
+          <p className="footer-time">
+            <LocalTime timezone={site.timezone} /> IST
+          </p>
+          <a href="#top">Back to top</a>
+        </div>
       </footer>
     </>
   );

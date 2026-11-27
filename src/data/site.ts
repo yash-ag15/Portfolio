@@ -7,7 +7,8 @@ export type CoverPattern = "halftone" | "rings" | "waves" | "blocks";
 
 export type Project = {
   name: string;
-  year: string;
+  /** Leave empty to hide. */
+  year?: string;
   summary: string;
   description: string;
   role: string;
@@ -31,9 +32,34 @@ export type Job = {
   location?: string;
   /** Small label such as "Internship" or "Leadership". Optional. */
   kind?: string;
+  /** Company logo in /public, e.g. "/logos/remote-dba.png". Falls back to initials. */
+  logo?: string;
   points: string[];
   /** Tech used in the role, shown with logos. Optional. */
   stack?: string[];
+};
+
+export type Achievement = {
+  /** The number that counts up, e.g. 1450. */
+  value: number;
+  /** Digits after the decimal point, e.g. 2 for 8.92. */
+  decimals?: number;
+  prefix?: string;
+  suffix?: string;
+  label: string;
+  detail: string;
+  icon: "file" | "trophy" | "cap" | "chart";
+};
+
+export type Education = {
+  school: string;
+  short: string;
+  degree: string;
+  dates: string;
+  location: string;
+  grade?: string;
+  /** College logo or photo in /public, e.g. "/logos/sgsits.png". Falls back to initials. */
+  logo?: string;
 };
 
 export type SocialKind = "linkedin" | "github" | "discord" | "x" | "instagram";
@@ -48,8 +74,8 @@ export type Social = {
 
 export const site = {
   name: { first: "Yash", last: "Agrawal" },
-  role: "Full-stack developer",
-  location: "India",
+  role: "Software engineer",
+  location: "Indore, India",
   timezone: "Asia/Kolkata",
   url: "https://yashagrawal.dev", // used for SEO metadata
   email: "hello@yashagrawal.dev",
@@ -59,18 +85,19 @@ export const site = {
   status: "Open to full-time roles and freelance work",
 
   intro:
-    "I build fast, considered web products — from the database schema to the last pixel of the interface. I care about software that feels quiet and obvious to use.",
+    "I build backend systems, SQL optimization tools and AI-powered apps, from REST APIs in Spring Boot to RAG pipelines on PostgreSQL and pgvector.",
+
 
   about: [
-    "I started programming by breaking things in the browser's dev tools, and never really stopped. Today I work across the stack with TypeScript, React and Node, and I'm most at home where product thinking meets engineering.",
-    "I like small teams, clear writing, and shipping often. When a problem gets fuzzy, I prototype until it isn't.",
+    "I'm a Computer Engineering student at Shri G. S. Institute of Technology and Science in Indore, and I like building software people actually use. My resume builder has helped students create more than 1,450 resumes, and Monofolio turns one profile into a portfolio, resume and dev card.",
+    "Most recently I interned at Remote DBA India, where I built a PostgreSQL index recommendation engine in TypeScript. I'm happiest where backend meets AI: SQL, search, retrieval and the APIs that tie them together.",
   ],
 
   facts: [
-    { label: "Based in", value: "India, working remotely" },
-    { label: "Education", value: "B.Tech, Computer Science" },
-    { label: "Currently", value: "Learning Rust and systems design" },
-    { label: "Away from the keyboard", value: "Film photography and long walks" },
+    { label: "Based in", value: "Indore, India" },
+    { label: "Studying", value: "B.Tech Computer Engineering" },
+    { label: "Currently", value: "Building Monofolio" },
+    { label: "Away from the keyboard", value: "Watching anime and football" },
   ],
 
   // Skills from your CV. Names must match src/components/SkillIcon.tsx to show a logo.
@@ -101,51 +128,24 @@ export const site = {
       image: "/projects/monofolio.jpg",
     },
     {
-      name: "Ledgerly",
-      year: "2026",
-      summary: "Expense tracking for small teams",
+      name: "meetAI",
+      summary: "AI project memory built from meeting transcripts",
       description:
-        "A shared expense tracker that splits bills, reconciles balances and exports clean reports. Built real-time sync with optimistic updates so the app feels instant on slow networks.",
-      role: "Design and full-stack development",
-      stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "WebSockets"],
-      live: "https://example.com",
-      source: "https://github.com/",
-      pattern: "halftone",
-    },
-    {
-      name: "Mono Notes",
-      year: "2025",
-      summary: "A markdown notes app that works offline",
-      description:
-        "Local-first notes with full-text search, backlinks and end-to-end encrypted sync. Data lives in IndexedDB and syncs through a small CRDT layer.",
-      role: "Solo project",
-      stack: ["React", "IndexedDB", "Yjs", "Cloudflare Workers"],
-      live: "https://example.com",
-      source: "https://github.com/",
+        "An AI project-memory platform that turns meeting transcripts into evidence-cited decisions, commitments and blockers. I owned the RAG retrieval layer: hybrid search on PostgreSQL and pgvector that fuses BM25 and vector similarity with reciprocal rank fusion in SQL, Gemini embeddings for semantic indexing, and a golden-query eval comparing vector, keyword and hybrid search.",
+      role: "Co-built it; owned the RAG retrieval layer",
+      stack: ["TypeScript", "PostgreSQL", "pgvector", "Gemini Embeddings", "LLMs"],
+      features: ["Hybrid search", "BM25 + vector fusion", "Evidence citations", "Search evals"],
       pattern: "waves",
     },
     {
-      name: "Pathfinder",
-      year: "2025",
-      summary: "Visualizer for graph search algorithms",
+      name: "College Resume Builder",
+      summary: "Resume builder used for 1,450+ student resumes",
       description:
-        "An interactive playground for BFS, DFS, Dijkstra and A*. Draw walls, drag start and end points, and watch each algorithm explore the grid step by step.",
-      role: "Solo project",
-      stack: ["TypeScript", "Canvas API", "Vite"],
-      live: "https://example.com",
-      source: "https://github.com/",
+        "A client-side CV generator for students. It paginates content across pages as it grows, exports print-accurate PDFs, saves progress in the browser so nothing is lost, and tracks usage with PostHog. Students have generated more than 1,450 resumes with it.",
+      role: "Designed and built it",
+      stack: ["TypeScript", "React.js", "Tailwind CSS", "PostHog"],
+      features: ["Dynamic pagination", "PDF export", "Autosave", "Usage analytics"],
       pattern: "blocks",
-    },
-    {
-      name: "Shortcut",
-      year: "2024",
-      summary: "URL shortener with click analytics",
-      description:
-        "A self-hostable link shortener with custom slugs, QR codes and a privacy-friendly analytics dashboard. Handles redirects at the edge for low latency.",
-      role: "Backend and infrastructure",
-      stack: ["Node.js", "Redis", "Docker", "Chart.js"],
-      source: "https://github.com/",
-      pattern: "rings",
     },
   ] satisfies Project[],
 
@@ -157,6 +157,7 @@ export const site = {
       company: "Remote DBA India Pvt. Ltd.",
       location: "Remote",
       kind: "Internship",
+      logo: "/logos/remote-dba.png",
       points: [
         "Developed backend modules in TypeScript to analyze SQL queries and extract access patterns including joins, filters, sorting, grouping, and projection metadata.",
         "Implemented PostgreSQL index fitness evaluation by matching query access patterns against existing indexes to identify optimization opportunities.",
@@ -165,17 +166,26 @@ export const site = {
       ],
       stack: ["TypeScript", "PostgreSQL", "SQL", "Database Indexing"],
     },
-    {
-      dates: "Jan 2024 – Present",
-      role: "Placement Coordinator",
-      company: "Shri G. S. Institute of Technology and Science",
-      location: "Indore, India",
-      kind: "Leadership",
-      points: [
-        "Coordinated campus recruitment drives, facilitated recruiter communication, and supported students throughout the placement process.",
-      ],
-    },
   ] satisfies Job[],
+
+  // From your CV. Numbers count up when they scroll into view.
+  achievements: [
+    { value: 1450, suffix: "+", label: "Resumes generated", detail: "by students using my College Resume Builder", icon: "file" },
+    { value: 3, suffix: "rd", label: "Place", detail: "Mastercard Code for Change Hackathon", icon: "trophy" },
+    { value: 8.92, decimals: 2, label: "CGPA", detail: "B.Tech in Computer Engineering", icon: "cap" },
+    { value: 1413, label: "Max rating on CodeChef", detail: "2-star coder", icon: "chart" },
+  ] satisfies Achievement[],
+
+  education: [
+    {
+      school: "Shri G. S. Institute of Technology and Science",
+      short: "SGSITS",
+      degree: "B.Tech in Computer Engineering",
+      dates: "2024 – 2028",
+      location: "Indore, India",
+      grade: "CGPA 8.92",
+    },
+  ] as Education[],
 
   socials: [
     { kind: "linkedin", label: "LinkedIn", handle: "in/yashagrawal", href: "https://www.linkedin.com/in/yashagrawal" },

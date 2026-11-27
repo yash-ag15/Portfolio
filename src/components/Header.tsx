@@ -14,7 +14,7 @@ const subscribeTheme = (cb: () => void) => {
 
 const links = [
   { id: "about", label: "About" },
-  { id: "work", label: "Work" },
+  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
@@ -44,10 +44,14 @@ export function Header({ name }: { name: string }) {
   // Scroll spy: whichever section crosses the middle of the screen is "current".
   useEffect(() => {
     if (!home) return;
-    const els = links.map((l) => document.getElementById(l.id)).filter((el): el is HTMLElement => !!el);
+    const els = Array.from(document.querySelectorAll<HTMLElement>("main section[id], main .intro"));
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setSection(e.target.id);
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const id = e.target.id;
+          setSection(links.some((l) => l.id === id) ? id : null);
+        }
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
@@ -55,7 +59,7 @@ export function Header({ name }: { name: string }) {
     return () => io.disconnect();
   }, [home]);
 
-  const current = home ? section : pathname.startsWith("/projects") ? "work" : null;
+  const current = home ? section : pathname.startsWith("/projects") ? "projects" : null;
   const href = (id: string) => (home ? `#${id}` : `/#${id}`);
 
   return (

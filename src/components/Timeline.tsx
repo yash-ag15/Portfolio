@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { Job } from "@/data/site";
+import { initials } from "@/lib/initials";
 import { SkillIcon } from "./SkillIcon";
 
 /** Experience list with a rail that fills as you scroll through it. */
@@ -41,16 +42,28 @@ export function Timeline({ jobs }: { jobs: Job[] }) {
       {jobs.map((job) => (
         <li key={job.dates + job.role} className="job">
           <span className="job-node" aria-hidden="true" />
-          <p className="job-dates">
-            {job.dates}
-            {job.kind && <span className="job-kind">{job.kind}</span>}
-          </p>
-          <div>
-            <h3 className="job-title">{job.role}</h3>
-            <p className="job-company">
-              {job.company}
-              {job.location && <span className="job-location">{job.location}</span>}
-            </p>
+          <div className="job-card">
+            <div className="job-head">
+              {job.logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="org-logo" src={job.logo} alt={`${job.company} logo`} />
+              ) : (
+                <span className="org-badge" aria-hidden="true">
+                  {initials(job.company)}
+                </span>
+              )}
+              <div className="job-id">
+                <h3 className="job-title">{job.role}</h3>
+                <p className="job-company">
+                  {job.company}
+                  {job.location && <span className="job-location">{job.location}</span>}
+                </p>
+              </div>
+              <p className="job-dates">
+                {job.kind && <span className="job-kind">{job.kind}</span>}
+                {job.dates}
+              </p>
+            </div>
             <ul className="job-points">
               {job.points.map((pt) => (
                 <li key={pt}>{pt}</li>

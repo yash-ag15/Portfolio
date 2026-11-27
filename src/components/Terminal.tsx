@@ -50,7 +50,7 @@ export function Terminal({ site, user }: { site: Site; user: string }) {
         return out(...site.about);
       case "projects":
       case "work":
-        return out(...site.projects.map((p) => `${p.name.padEnd(13)}${p.year}  ${p.summary}`));
+        return out(...site.projects.map((p) => `${p.name.padEnd(24)}${p.summary}`));
       case "skills":
       case "stack":
         return out(...site.stack.map((g) => `${(g.group + ":").padEnd(17)}${g.items.join(", ")}`));
