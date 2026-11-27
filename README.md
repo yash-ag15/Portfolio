@@ -1,6 +1,7 @@
 # Portfolio
 
-A black-and-white developer portfolio built with Next.js: one centered column with normal-sized text and small interactive details.
+A black-and-white developer portfolio built with Next.js: one c
+entered column with normal-sized text and small interactive details.
 
 - **Your photo, drawn in code characters.** Hover over it (or drag a finger on phones) to see the real photo through a round lens.
 - **Contact everywhere:** icon buttons under your name, plus a full list at the bottom (Email, LinkedIn, GitHub, Discord, X, Instagram). Discord copies your username.
