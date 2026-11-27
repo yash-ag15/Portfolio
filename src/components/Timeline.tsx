@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { Job } from "@/data/site";
+import { SkillIcon } from "./SkillIcon";
 
 /** Experience list with a rail that fills as you scroll through it. */
 export function Timeline({ jobs }: { jobs: Job[] }) {
@@ -40,16 +41,31 @@ export function Timeline({ jobs }: { jobs: Job[] }) {
       {jobs.map((job) => (
         <li key={job.dates + job.role} className="job">
           <span className="job-node" aria-hidden="true" />
-          <p className="job-dates">{job.dates}</p>
+          <p className="job-dates">
+            {job.dates}
+            {job.kind && <span className="job-kind">{job.kind}</span>}
+          </p>
           <div>
-            <h3 className="job-title">
-              {job.role} <span className="job-company">at {job.company}</span>
-            </h3>
+            <h3 className="job-title">{job.role}</h3>
+            <p className="job-company">
+              {job.company}
+              {job.location && <span className="job-location">{job.location}</span>}
+            </p>
             <ul className="job-points">
               {job.points.map((pt) => (
                 <li key={pt}>{pt}</li>
               ))}
             </ul>
+            {job.stack && job.stack.length > 0 && (
+              <ul className="tags job-stack" aria-label="Tech used">
+                {job.stack.map((s) => (
+                  <li key={s}>
+                    <SkillIcon name={s} size={13} />
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </li>
       ))}

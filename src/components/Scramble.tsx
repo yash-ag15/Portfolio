@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&@$*+=/<>{}[]";
@@ -9,11 +10,13 @@ export function ScrambleLink({
   href,
   children,
   className,
+  current,
   onClick,
 }: {
   href: string;
   children: string;
   className?: string;
+  current?: boolean;
   onClick?: () => void;
 }) {
   const textRef = useRef<HTMLSpanElement>(null);
@@ -42,7 +45,14 @@ export function ScrambleLink({
   };
 
   return (
-    <a href={href} className={`scramble ${className ?? ""}`} onPointerEnter={run} onFocus={run} onClick={onClick}>
+    <Link
+      href={href}
+      className={`scramble ${className ?? ""}`}
+      aria-current={current ? "location" : undefined}
+      onPointerEnter={run}
+      onFocus={run}
+      onClick={onClick}
+    >
       {/* Invisible copy holds the width so the shuffle never shifts the layout. */}
       <span className="scramble-sizer" aria-hidden="true">
         {children}
@@ -50,6 +60,6 @@ export function ScrambleLink({
       <span ref={textRef} className="scramble-text">
         {children}
       </span>
-    </a>
+    </Link>
   );
 }

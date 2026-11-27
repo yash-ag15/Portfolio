@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { ScrambleLink } from "./Scramble";
 
@@ -11,14 +13,20 @@ const subscribeTheme = (cb: () => void) => {
 };
 
 const links = [
-  { href: "#work", label: "Work" },
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
+  { id: "about", label: "About" },
+  { id: "work", label: "Work" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
 ];
 
+/** Floating header bar. On the home page it highlights the section you're reading. */
 export function Header({ name }: { name: string }) {
+  const pathname = usePathname();
+  const home = pathname === "/";
   const [open, setOpen] = useState(false);
+  const [section, setSection] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -27,41 +35,73 @@ export function Header({ name }: { name: string }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Scroll spy: whichever section crosses the middle of the screen is "current".
+  useEffect(() => {
+    if (!home) return;
+    const els = links.map((l) => document.getElementById(l.id)).filter((el): el is HTMLElement => !!el);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setSection(e.target.id);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [home]);
+
+  const current = home ? section : pathname.startsWith("/projects") ? "work" : null;
+  const href = (id: string) => (home ? `#${id}` : `/#${id}`);
+
   return (
     <>
-    <header className="header">
-      <ScrambleLink href="#top" className="header-name">
-        {name}
-      </ScrambleLink>
+      <header className="header" data-scrolled={scrolled || open}>
+        <Link href="/" className="header-name">
+          {name}
+        </Link>
 
-      <nav aria-label="Main" className="header-nav">
-        {links.map((l) => (
-          <ScrambleLink key={l.href} href={l.href}>
-            {l.label}
-          </ScrambleLink>
-        ))}
-      </nav>
+        <nav aria-label="Main" className="header-nav">
+          {links.map((l) => (
+            <ScrambleLink key={l.id} href={href(l.id)} current={current === l.id}>
+              {l.label}
+            </ScrambleLink>
+          ))}
+        </nav>
 
-      <div className="header-actions">
-        <ThemeToggle />
-        <button
-          className="menu-button"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((o) => !o)}
-        >
-          {open ? "Close" : "Menu"}
-        </button>
-      </div>
-    </header>
+        <div className="header-actions">
+          <ThemeToggle />
+          <button
+            className="menu-button"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
+      </header>
 
       <div id="mobile-menu" className="mobile-menu" data-open={open} inert={!open}>
         <nav aria-label="Mobile">
           {links.map((l, i) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)} style={{ transitionDelay: `${open ? 120 + i * 60 : 0}ms` }}>
+            <Link
+              key={l.id}
+              href={href(l.id)}
+              onClick={() => setOpen(false)}
+              aria-current={current === l.id ? "location" : undefined}
+              style={{ transitionDelay: `${open ? 120 + i * 50 : 0}ms` }}
+            >
               {l.label}
-            </a>
+            </Link>
           ))}
+          <Link href="/projects" onClick={() => setOpen(false)} style={{ transitionDelay: `${open ? 370 : 0}ms` }}>
+            All projects
+          </Link>
         </nav>
       </div>
     </>
@@ -88,7 +128,6 @@ function ThemeToggle() {
       className="theme-toggle"
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-      data-cursor="Invert"
     >
       <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
         <circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" strokeWidth="1.5" />

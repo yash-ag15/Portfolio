@@ -11,7 +11,10 @@ export type Project = {
   summary: string;
   description: string;
   role: string;
+  /** Tech used. Leave empty to hide the "Built with" row. */
   stack: string[];
+  /** What the project does, shown as tags. Optional. */
+  features?: string[];
   live?: string;
   source?: string;
   /** Generated black-and-white cover art. Ignored when `image` is set. */
@@ -20,7 +23,18 @@ export type Project = {
   image?: string;
 };
 
-export type Job = { dates: string; role: string; company: string; points: string[] };
+export type Job = {
+  dates: string;
+  role: string;
+  company: string;
+  /** e.g. "Remote" or "Indore, India". Optional. */
+  location?: string;
+  /** Small label such as "Internship" or "Leadership". Optional. */
+  kind?: string;
+  points: string[];
+  /** Tech used in the role, shown with logos. Optional. */
+  stack?: string[];
+};
 
 export type SocialKind = "linkedin" | "github" | "discord" | "x" | "instagram";
 
@@ -40,9 +54,8 @@ export const site = {
   url: "https://yashagrawal.dev", // used for SEO metadata
   email: "hello@yashagrawal.dev",
   resume: "/resume.pdf", // drop your PDF into /public/resume.pdf
-  // Your photo. Put it in /public (e.g. /public/me.jpg) and change this to "/me.jpg".
-  // A square-ish photo with your face centred works best.
-  photo: "/me.svg",
+  // Your photo, in /public. A square crop with your face near the middle works best.
+  photo: "/me.jpg",
   status: "Open to full-time roles and freelance work",
 
   intro:
@@ -60,14 +73,33 @@ export const site = {
     { label: "Away from the keyboard", value: "Film photography and long walks" },
   ],
 
+  // Skills from your CV. Names must match src/components/SkillIcon.tsx to show a logo.
   stack: [
-    { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL", "Go"] },
-    { group: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "Framer Motion", "Three.js"] },
-    { group: "Backend", items: ["Node.js", "Express", "PostgreSQL", "Prisma", "Redis", "GraphQL"] },
-    { group: "Tools and cloud", items: ["Git", "Docker", "AWS", "Vercel", "Figma", "Linux"] },
+    { group: "Languages", items: ["Java", "Python", "JavaScript", "C", "TypeScript"] },
+    { group: "Frameworks", items: ["Spring Boot", "React.js", "Drizzle ORM", "Bun"] },
+    { group: "Databases", items: ["PostgreSQL", "pgvector", "Redis"] },
+    { group: "Tools", items: ["Git", "GitHub", "Postman", "Docker", "Ollama"] },
+    {
+      group: "Concepts",
+      items: ["Data Structures and Algorithms", "OOP", "REST APIs", "SQL", "Database Indexing", "RAG", "Vector Search", "LLMs"],
+    },
   ],
 
+  // The first project is featured; the rest appear under "See more projects".
   projects: [
+    {
+      name: "Monofolio",
+      year: "2026",
+      summary: "One profile, every dev document you need",
+      description:
+        "Monofolio turns one profile into a portfolio website, an ATS-ready resume, cover letters, a GitHub README and a shareable dev card, with AI that builds the look you describe. It's made for college developers: free, and no sign-up needed to start.",
+      role: "Designed and built it",
+      stack: ["Next.js", "React.js", "PostgreSQL", "LLM APIs"],
+      features: ["Portfolio website", "ATS-ready resume", "Cover letters", "GitHub README", "Dev card", "AI themes"],
+      live: "https://monofolio.in",
+      pattern: "halftone",
+      image: "/projects/monofolio.jpg",
+    },
     {
       name: "Ledgerly",
       year: "2026",
@@ -117,30 +149,31 @@ export const site = {
     },
   ] satisfies Project[],
 
+  // From your CV. Newest first.
   experience: [
     {
-      dates: "2025 – Now",
-      role: "Software engineer",
-      company: "Company name",
+      dates: "May 2026 – Jul 2026",
+      role: "Software Engineer Intern",
+      company: "Remote DBA India Pvt. Ltd.",
+      location: "Remote",
+      kind: "Internship",
       points: [
-        "Built and shipped the customer dashboard used by 10k+ monthly users.",
-        "Cut page load time by 40% by moving data fetching to the server.",
+        "Developed backend modules in TypeScript to analyze SQL queries and extract access patterns including joins, filters, sorting, grouping, and projection metadata.",
+        "Implemented PostgreSQL index fitness evaluation by matching query access patterns against existing indexes to identify optimization opportunities.",
+        "Designed and implemented a rule-based recommendation engine to generate missing, covering, partial, and expression index recommendations with executable SQL statements.",
+        "Validated the recommendation engine across diverse SQL workloads covering joins, aggregations, sorting, and filtering scenarios to improve recommendation accuracy.",
       ],
+      stack: ["TypeScript", "PostgreSQL", "SQL", "Database Indexing"],
     },
     {
-      dates: "2024 – 2025",
-      role: "Frontend developer intern",
-      company: "Company name",
+      dates: "Jan 2024 – Present",
+      role: "Placement Coordinator",
+      company: "Shri G. S. Institute of Technology and Science",
+      location: "Indore, India",
+      kind: "Leadership",
       points: [
-        "Rebuilt the design system in React with accessible components.",
-        "Wrote end-to-end tests that caught regressions before every release.",
+        "Coordinated campus recruitment drives, facilitated recruiter communication, and supported students throughout the placement process.",
       ],
-    },
-    {
-      dates: "2023 – 2024",
-      role: "Freelance web developer",
-      company: "Self-employed",
-      points: ["Designed and built websites for local businesses and early-stage startups."],
     },
   ] satisfies Job[],
 

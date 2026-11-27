@@ -3,12 +3,14 @@
 A black-and-white developer portfolio built with Next.js: one c
 entered column with normal-sized text and small interactive details.
 
-- **Your photo, drawn in code characters.** Hover over it (or drag a finger on phones) to see the real photo through a round lens.
+- **Your photo** at the top, next to your name and contact links.
 - **Contact everywhere:** icon buttons under your name, plus a full list at the bottom (Email, LinkedIn, GitHub, Discord, X, Instagram). Discord copies your username.
+- **Skills with coloured logos** (Simple Icons); concepts get matching line icons. Add a logo for a new skill in `src/components/SkillIcon.tsx`.
 - **Your name reacts to the cursor:** letters stretch and get bolder as the cursor gets near.
-- **Projects** fill with black on hover, show a small preview that follows the cursor, and open for details.
+- **Projects**: the featured one opens for details on the home page; all projects live on a separate `/projects` page.
+- **Floating header** that highlights the section you are reading.
 - **Terminal**: visitors can type `help`, `projects`, `contact`, `sudo hire yash`…
-- Inverting cursor, experience timeline that fills as you scroll, light/dark toggle, live local time.
+- Experience timeline that fills as you scroll, light/dark toggle, live local time.
 
 Every effect respects "reduce motion" settings.
 
@@ -24,8 +26,9 @@ npm run build   # production build
 
 - **All content** (name, intro, projects, experience, skills, socials, email) lives in `src/data/site.ts`.
 - **Resume:** put your PDF at `public/resume.pdf`.
-- **Your photo:** put it in `public/` (for example `public/me.jpg`) and set `photo: "/me.jpg"` in `src/data/site.ts`. A square photo with your face centred works best.
-- **Project screenshots (optional):** add an `image` path to a project, e.g. `"/projects/ledgerly.png"`. It is shown in greyscale.
+- **Your photo:** `public/me.jpg` (a square crop with your face near the middle works best), set by `photo` in `src/data/site.ts`.
+- **Projects:** the first one in the list is featured on the home page; "See more projects" opens the full list at `/projects` (src/app/projects/page.tsx).
+- **Project screenshots (optional):** add an `image` path to a project, e.g. `"/projects/ledgerly.jpg"` (16:9 works best). Projects also take optional `features` tags; an empty `stack` hides the "Built with" row.
 - **Domain:** set `url` in `src/data/site.ts` so SEO and social previews use the right address.
 
 ## Where things are
@@ -34,7 +37,6 @@ npm run build   # production build
 | --- | --- |
 | `src/app/page.tsx` | Page layout and sections |
 | `src/app/globals.css` | All styles and the black/white theme tokens |
-| `src/components/AsciiPortrait.tsx` | Photo drawn in code characters, with a lens that reveals the real photo |
 | `src/components/Socials.tsx` | Contact icon row and contact list |
 | `src/components/RubberText.tsx` | Cursor-reactive name |
 | `src/components/Terminal.tsx` | Interactive terminal and its commands |

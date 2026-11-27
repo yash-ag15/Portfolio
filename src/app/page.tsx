@@ -1,10 +1,11 @@
-import { AsciiPortrait } from "@/components/AsciiPortrait";
+import Image from "next/image";
 import { LocalTime } from "@/components/ContactLinks";
-import { Cursor } from "@/components/Cursor";
 import { Header } from "@/components/Header";
 import { Magnetic } from "@/components/Magnetic";
 import { ProjectList } from "@/components/ProjectList";
 import { RubberText } from "@/components/RubberText";
+import { ScrollReveal } from "@/components/ScrollReveal";
+import { SkillIcon } from "@/components/SkillIcon";
 import { ContactList, SocialIcons } from "@/components/Socials";
 import { Terminal } from "@/components/Terminal";
 import { Timeline } from "@/components/Timeline";
@@ -26,7 +27,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="section" aria-labelledby={`${id}-title`}>
+    <section id={id} className="section" aria-labelledby={`${id}-title`} data-reveal="">
       <div className="section-head">
         <h2 id={`${id}-title`}>{title}</h2>
         {meta && <span className="section-meta">{meta}</span>}
@@ -39,19 +40,16 @@ function Section({
 export default function Home() {
   return (
     <>
-      <Cursor />
       <a href="#about" className="skip-link">
         Skip to content
       </a>
       <Header name={fullName} />
+      <ScrollReveal />
 
       <main id="top" className="page">
         <section className="intro" aria-label="Introduction">
           <div className="intro-top">
-            <figure className="portrait-wrap">
-              <AsciiPortrait src={site.photo} alt={`Portrait of ${fullName}`} />
-              <figcaption>Hover to see the real me</figcaption>
-            </figure>
+            <Image className="portrait" src={site.photo} alt={`Portrait of ${fullName}`} width={440} height={440} priority />
 
             <div className="intro-id">
               <RubberText as="h1" lines={[fullName]} className="name" base={NAME_BASE} peak={NAME_PEAK} radius={150} />
@@ -113,7 +111,10 @@ export default function Home() {
                 <h3>{g.group}</h3>
                 <ul className="chips">
                   {g.items.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item}>
+                      <SkillIcon name={item} />
+                      {item}
+                    </li>
                   ))}
                 </ul>
               </div>

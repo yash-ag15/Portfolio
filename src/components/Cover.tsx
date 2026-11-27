@@ -6,7 +6,7 @@ const H = 300;
 /** Deterministic black-and-white cover art, so projects look finished without screenshots. */
 export function Cover({ pattern, label }: { pattern: CoverPattern; label: string }) {
   return (
-    <svg className="cover" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Cover art for ${label}`}>
+    <svg className="cover" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" role="img" aria-label={`Cover art for ${label}`}>
       <rect width={W} height={H} fill="var(--ink)" />
       <g fill="var(--paper)" stroke="var(--paper)">
         {pattern === "halftone" && <Halftone />}
