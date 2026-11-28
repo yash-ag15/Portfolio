@@ -168,6 +168,7 @@ export const site = {
       role: "Co-built it; owned the RAG retrieval layer",
       stack: ["TypeScript", "PostgreSQL", "pgvector", "Gemini Embeddings", "LLMs"],
       features: ["Hybrid search", "BM25 + vector fusion", "Evidence citations", "Search evals"],
+      source: "https://github.com/yash-ag15/qwen-proxy",
       highlights: [
         "Co-built an AI project-memory platform that turns meeting transcripts into evidence-cited decisions, commitments and blockers.",
         "Owned the RAG retrieval layer: hybrid search on PostgreSQL and pgvector, fusing BM25 and vector similarity with reciprocal rank fusion in SQL.",
@@ -189,6 +190,7 @@ export const site = {
         "Students have generated more than 1,450 resumes with it.",
       ],
       live: "https://cv-builder-canvas-rho.vercel.app/",
+      // Source: https://github.com/yash-ag15/cv-canvas (private for now). Add it as source: "..." once the repo is public.
       image: "/projects/college-resume-builder.jpg",
     },
   ] satisfies Project[],
