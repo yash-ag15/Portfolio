@@ -142,6 +142,25 @@ export const site = {
       image: "/projects/monofolio.jpg",
     },
     {
+      name: "Dhruva",
+      year: "2026",
+      summary: "Antarctic research-station digital twin for Smart India Hackathon",
+      description:
+        "A digital twin for India's Antarctic research stations, Bharati and Maitri, built for Smart India Hackathon. It brings station status, crew, supplies, logistics, equipment health and operational alerts into one place: an HQ dashboard for the big picture, and an interactive 3D model of each station for the detail.",
+      role: "Smart India Hackathon team project",
+      stack: ["React.js", "TypeScript", "Three.js", "Tailwind CSS", "Vite", "React Query"],
+      features: ["HQ operations dashboard", "3D digital twin", "Supply forecasting", "Fuel what-if projection", "Operational alerts"],
+      highlights: [
+        "An HQ operations dashboard that compares the Bharati and Maitri stations side by side: live or offline state, crew, open actions, records waiting to sync, supplies to watch and weather.",
+        "An interactive 3D digital twin of each station's facilities, from the power house and labs to fuel storage and the RO plant, linking every equipment warning to its physical zone with readings and recommended actions.",
+        "Logistics tracking that estimates how long critical supplies will last and whether the next shipment arrives in time, with a suggested ordering window.",
+        "A fuel-stock projection with a what-if scenario that shows the depletion point against the resupply window.",
+      ],
+      live: "https://dhruva-sandy.vercel.app/",
+      source: "https://github.com/ranushka20/dhruva-antarctic-digital-twin",
+      image: "/projects/dhruva.jpg",
+    },
+    {
       name: "meetAI",
       summary: "AI project memory built from meeting transcripts",
       description:

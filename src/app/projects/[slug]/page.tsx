@@ -70,7 +70,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
         {p.highlights && p.highlights.length > 0 && (
           <section className="detail" aria-labelledby="built">
-            <h2 id="built">What I built</h2>
+            <h2 id="built">Highlights</h2>
             <ul className="job-points">
               {p.highlights.map((h) => (
                 <li key={h}>{h}</li>
