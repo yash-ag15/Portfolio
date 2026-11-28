@@ -3,12 +3,14 @@ import Link from "next/link";
 import { Achievements } from "@/components/Achievements";
 import { LocalTime } from "@/components/ContactLinks";
 import { FeaturedProject } from "@/components/FeaturedProject";
+import { Highlight } from "@/components/Highlight";
 import { Header } from "@/components/Header";
 import { Magnetic } from "@/components/Magnetic";
 import { RubberText } from "@/components/RubberText";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { SectionIcon, type SectionIconName } from "@/components/SectionIcon";
 import { SkillIcon } from "@/components/SkillIcon";
+import { Spotlight } from "@/components/Spotlight";
 import { ContactPanel, SocialIcons } from "@/components/Socials";
 import { Terminal } from "@/components/Terminal";
 import { Timeline } from "@/components/Timeline";
@@ -55,8 +57,25 @@ export default function Home() {
 
       <main id="top" className="page">
         <section className="intro" aria-label="Introduction">
+          <Spotlight />
           <div className="intro-top">
-            <Image className="portrait" src={site.photo} alt={`Portrait of ${fullName}`} width={440} height={440} priority />
+            <div className="portrait-wrap">
+              <Image className="portrait" src={site.photo} alt={`Portrait of ${fullName}`} width={440} height={440} priority />
+              <svg className="badge" viewBox="0 0 100 100" aria-hidden="true">
+                <defs>
+                  <path id="badge-ring" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" />
+                </defs>
+                <circle cx="50" cy="50" r="49" className="badge-bg" />
+                <g className="badge-spin">
+                  <text>
+                    <textPath href="#badge-ring" textLength="230">
+                      open to work ✦ open to work ✦
+                    </textPath>
+                  </text>
+                </g>
+                <circle cx="50" cy="50" r="7" className="badge-dot" />
+              </svg>
+            </div>
 
             <div className="intro-id">
               <RubberText as="h1" lines={[fullName]} className="name" base={NAME_BASE} peak={NAME_PEAK} radius={150} />
@@ -71,7 +90,9 @@ export default function Home() {
             </div>
           </div>
 
-          <p className="intro-text">{site.intro}</p>
+          <p className="intro-text">
+            <Highlight text={site.intro} />
+          </p>
 
           <div className="actions">
             <Magnetic>

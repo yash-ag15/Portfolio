@@ -84,8 +84,9 @@ export const site = {
   photo: "/me.jpg",
   status: "Open to full-time roles and freelance work",
 
+  // Wrap phrases in **double stars** to give them a marker highlight.
   intro:
-    "I build backend systems, SQL optimization tools and AI-powered apps, from REST APIs in Spring Boot to RAG pipelines on PostgreSQL and pgvector.",
+    "I build **backend systems**, **SQL optimization tools** and **AI-powered apps**, from REST APIs in Spring Boot to RAG pipelines on PostgreSQL and pgvector.",
 
 
   about: [

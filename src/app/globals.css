@@ -2052,6 +2052,165 @@ a.featured-media:hover .cover {
   transform: translateX(3px);
 }
 
+/* ─── Custom cursor (drawn by the system, so it never lags) ── */
+html {
+  cursor: url("/cursors/arrow.svg") 6 3, auto;
+}
+a,
+button,
+summary,
+label,
+[role="button"],
+.text-link,
+.social-tile {
+  cursor: url("/cursors/pointer.svg") 6 3, pointer;
+}
+input,
+textarea {
+  cursor: text;
+}
+:root[data-theme="dark"] {
+  cursor: url("/cursors/arrow-dark.svg") 6 3, auto;
+}
+:root[data-theme="dark"] :is(a, button, summary, label, [role="button"], .text-link, .social-tile) {
+  cursor: url("/cursors/pointer-dark.svg") 6 3, pointer;
+}
+
+/* ─── Hero spotlight ─────────────────────────────────────── */
+.spotlight {
+  position: absolute;
+  z-index: -1;
+  top: calc(-1 * var(--header-h) - 4rem);
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  translate: -50% 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 75%, transparent) 1.4px, transparent 1.6px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(circle 190px at var(--mx, -200px) var(--my, -200px), #000 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle 190px at var(--mx, -200px) var(--my, -200px), #000 0%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms;
+}
+.spotlight[data-on="true"] {
+  opacity: 1;
+}
+
+/* ─── Rotating "open to work" badge on the photo ─────────── */
+.portrait-wrap {
+  position: relative;
+}
+.badge {
+  position: absolute;
+  right: -1rem;
+  bottom: -0.85rem;
+  width: 4.6rem;
+  height: 4.6rem;
+  overflow: visible;
+}
+.badge-bg {
+  fill: var(--paper);
+  stroke: var(--rule);
+}
+.badge text {
+  fill: var(--ink);
+  font-family: var(--display);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.badge-spin {
+  transform-origin: 50px 50px;
+  animation: badge-spin 16s linear infinite;
+}
+.badge-dot {
+  fill: #22c55e;
+}
+@keyframes badge-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─── Marker highlight on key phrases ────────────────────── */
+.marker {
+  padding: 0 0.12em;
+  margin: 0 -0.06em;
+  color: inherit;
+  background: linear-gradient(
+      transparent 58%,
+      color-mix(in srgb, var(--ink) 13%, transparent) 58%,
+      color-mix(in srgb, var(--ink) 13%, transparent) 92%,
+      transparent 92%
+    )
+    left / 0% 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: marker-in 900ms var(--ease) forwards;
+}
+@keyframes marker-in {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* ─── 3D tilt on project screenshots ─────────────────────── */
+.tilt {
+  perspective: 1000px;
+}
+.tilt-inner {
+  position: relative;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 500ms var(--ease);
+}
+.tilt[data-active="true"] .tilt-inner {
+  transition-duration: 120ms;
+}
+.tilt-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.22), transparent 55%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms;
+}
+.tilt[data-active="true"] .tilt-shine {
+  opacity: 1;
+}
+
+/* ─── Section headings: the hairline draws in on scroll ──── */
+.section-head::after {
+  transform-origin: left;
+  transition: transform 1100ms var(--ease) 150ms;
+}
+[data-reveal][data-in="false"] .section-head::after {
+  transform: scaleX(0);
+}
+
+@media (max-width: 640px) {
+  .portrait-wrap {
+    width: min(12rem, 60%);
+  }
+  .portrait-wrap .portrait {
+    width: 100%;
+  }
+  .badge {
+    right: -0.9rem;
+    bottom: -0.8rem;
+    width: 4.2rem;
+    height: 4.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker {
+    background-size: 100% 100%;
+  }
+}
+
 /* ─── Responsive ─────────────────────────────────────────── */
 @media (max-width: 640px) {
   .header-nav {

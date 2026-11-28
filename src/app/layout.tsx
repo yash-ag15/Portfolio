@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anybody, Newsreader } from "next/font/google";
 import { site } from "@/data/site";
+import { plain } from "@/components/Highlight";
 import "./globals.css";
 
 const display = Anybody({
@@ -21,15 +22,15 @@ const fullName = `${site.name.first} ${site.name.last}`;
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${fullName} — ${site.role}`, template: `%s — ${fullName}` },
-  description: site.intro,
+  description: plain(site.intro),
   openGraph: {
     title: `${fullName} — ${site.role}`,
-    description: site.intro,
+    description: plain(site.intro),
     url: site.url,
     siteName: fullName,
     type: "website",
   },
-  twitter: { card: "summary_large_image", title: fullName, description: site.intro },
+  twitter: { card: "summary_large_image", title: fullName, description: plain(site.intro) },
 };
 
 export const viewport: Viewport = {

@@ -1,6 +1,7 @@
 import type { Project } from "@/data/site";
 import { ProjectArt } from "./ProjectArt";
 import { ProjectDetails } from "./ProjectDetails";
+import { Tilt } from "./Tilt";
 
 /** Home-page project section: the featured (first) project. */
 export function FeaturedProject({ projects }: { projects: Project[] }) {
@@ -10,15 +11,17 @@ export function FeaturedProject({ projects }: { projects: Project[] }) {
   return (
     <div className="featured">
       <article className="featured-card">
-        {p.live ? (
-          <a className="featured-media" href={p.live} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-            <ProjectArt project={p} />
-          </a>
-        ) : (
-          <div className="featured-media">
-            <ProjectArt project={p} />
-          </div>
-        )}
+        <Tilt>
+          {p.live ? (
+            <a className="featured-media" href={p.live} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+              <ProjectArt project={p} />
+            </a>
+          ) : (
+            <div className="featured-media">
+              <ProjectArt project={p} />
+            </div>
+          )}
+        </Tilt>
         <div className="featured-body">
           <div className="card-head">
             <h3 className="featured-name">{p.name}</h3>

@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { ProjectArt } from "@/components/ProjectArt";
 import { ProjectDetails } from "@/components/ProjectDetails";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { Tilt } from "@/components/Tilt";
 import { site } from "@/data/site";
 
 const fullName = `${site.name.first} ${site.name.last}`;
@@ -38,15 +39,17 @@ export default function ProjectsPage() {
         <ol className="cards">
           {site.projects.map((p, i) => (
             <li key={p.name} className="card" data-reveal="">
-              {p.live ? (
-                <a className="card-media" href={p.live} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-                  <ProjectArt project={p} />
-                </a>
-              ) : (
-                <div className="card-media">
-                  <ProjectArt project={p} />
-                </div>
-              )}
+              <Tilt>
+                {p.live ? (
+                  <a className="card-media" href={p.live} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+                    <ProjectArt project={p} />
+                  </a>
+                ) : (
+                  <div className="card-media">
+                    <ProjectArt project={p} />
+                  </div>
+                )}
+              </Tilt>
               <div className="card-head">
                 <h2>{p.name}</h2>
                 {i === 0 && <span className="card-badge">Featured</span>}
