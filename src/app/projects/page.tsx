@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { ProjectArt } from "@/components/ProjectArt";
-import { ProjectDetails } from "@/components/ProjectDetails";
+import { ProjectLinks } from "@/components/ProjectLinks";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { Tilt } from "@/components/Tilt";
+import { StackList } from "@/components/StackList";
 import { site } from "@/data/site";
+import { projectHref } from "@/lib/projects";
 
 const fullName = `${site.name.first} ${site.name.last}`;
 
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   description: `Projects designed and built by ${fullName}.`,
 };
 
+/** All projects, compactly. Each one links to its own detail page ("Read more"). */
 export default function ProjectsPage() {
   return (
     <>
@@ -31,34 +33,36 @@ export default function ProjectsPage() {
         <header className="page-head">
           <h1>Projects</h1>
           <p>
-            Everything I&apos;ve designed and built, newest first. {site.projects.length}{" "}
-            {site.projects.length === 1 ? "project" : "projects"} so far.
+            Everything I&apos;ve designed and built. {site.projects.length}{" "}
+            {site.projects.length === 1 ? "project" : "projects"} so far. Open any one for the full story.
           </p>
         </header>
 
-        <ol className="cards">
-          {site.projects.map((p, i) => (
-            <li key={p.name} className="card" data-reveal="">
-              <Tilt>
-                {p.live ? (
-                  <a className="card-media" href={p.live} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+        <ol className="project-list">
+          {site.projects.map((p, i) => {
+            const href = projectHref(p);
+            return (
+              <li key={p.name} className="project-item" data-has-image={!!p.image} data-reveal="">
+                {p.image && (
+                  <Link className="project-thumb" href={href} tabIndex={-1} aria-hidden="true">
                     <ProjectArt project={p} />
-                  </a>
-                ) : (
-                  <div className="card-media">
-                    <ProjectArt project={p} />
-                  </div>
+                  </Link>
                 )}
-              </Tilt>
-              <div className="card-head">
-                <h2>{p.name}</h2>
-                {i === 0 && <span className="card-badge">Featured</span>}
-                {p.year && <span className="card-year">{p.year}</span>}
-              </div>
-              <p className="card-summary">{p.summary}</p>
-              <ProjectDetails project={p} />
-            </li>
-          ))}
+                <div className="project-item-body">
+                  <div className="card-head">
+                    <h2>
+                      <Link href={href}>{p.name}</Link>
+                    </h2>
+                    {i === 0 && <span className="card-badge">Featured</span>}
+                    {p.year && <span className="card-year">{p.year}</span>}
+                  </div>
+                  <p className="card-summary">{p.summary}</p>
+                  <StackList items={p.stack} />
+                  <ProjectLinks project={p} />
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </main>
 

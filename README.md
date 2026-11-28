@@ -27,8 +27,8 @@ npm run build   # production build
 - **All content** (name, intro, projects, experience, skills, socials, email) lives in `src/data/site.ts`.
 - **Resume:** put your PDF at `public/resume.pdf`.
 - **Your photo:** `public/me.jpg` (a square crop with your face near the middle works best), set by `photo` in `src/data/site.ts`.
-- **Projects:** the first one in the list is featured on the home page; "See more projects" opens the full list at `/projects` (src/app/projects/page.tsx).
-- **Project screenshots (optional):** add an `image` path to a project, e.g. `"/projects/ledgerly.jpg"` (16:9 works best). Projects also take optional `features` tags; an empty `stack` hides the "Built with" row.
+- **Projects:** the first one in the list is featured on the home page. Every project gets its own detail page at `/projects/<name>` (overview, a "What I built" list from `highlights`, features and tech), and `/projects` lists them all with a "Read more" link.
+- **Project screenshots (optional):** add an `image` path to a project, e.g. `"/projects/meetai.jpg"` (16:9 works best). Projects without one show no image.
 - **Domain:** set `url` in `src/data/site.ts` so SEO and social previews use the right address.
 
 ## Where things are

@@ -3,8 +3,6 @@
 // portfolio yours — no component changes needed.
 // ─────────────────────────────────────────────────────────────
 
-export type CoverPattern = "halftone" | "rings" | "waves" | "blocks";
-
 export type Project = {
   name: string;
   /** Leave empty to hide. */
@@ -16,11 +14,11 @@ export type Project = {
   stack: string[];
   /** What the project does, shown as tags. Optional. */
   features?: string[];
+  /** Bullet points for the project's detail page ("What I built"). */
+  highlights?: string[];
   live?: string;
   source?: string;
-  /** Generated black-and-white cover art. Ignored when `image` is set. */
-  pattern: CoverPattern;
-  /** Optional screenshot, e.g. "/projects/ledgerly.png" inside /public. */
+  /** Optional screenshot in /public, e.g. "/projects/meetai.jpg". Projects without one show no image. */
   image?: string;
 };
 
@@ -124,8 +122,12 @@ export const site = {
       role: "Designed and built it",
       stack: ["Next.js", "React.js", "PostgreSQL", "LLM APIs"],
       features: ["Portfolio website", "ATS-ready resume", "Cover letters", "GitHub README", "Dev card", "AI themes"],
+      highlights: [
+        "Built a full-stack career platform that turns one profile into a portfolio website, an ATS-ready resume and cover letters.",
+        "Integrated LLM APIs through a rate-limited server proxy with SSE streaming, so portfolios can be generated from a prompt or an image.",
+        "Developed an ATS checker with job keyword matching, PDF and Word resume parsing, and 50+ portfolio themes.",
+      ],
       live: "https://monofolio.in",
-      pattern: "halftone",
       image: "/projects/monofolio.jpg",
     },
     {
@@ -136,7 +138,11 @@ export const site = {
       role: "Co-built it; owned the RAG retrieval layer",
       stack: ["TypeScript", "PostgreSQL", "pgvector", "Gemini Embeddings", "LLMs"],
       features: ["Hybrid search", "BM25 + vector fusion", "Evidence citations", "Search evals"],
-      pattern: "waves",
+      highlights: [
+        "Co-built an AI project-memory platform that turns meeting transcripts into evidence-cited decisions, commitments and blockers.",
+        "Owned the RAG retrieval layer: hybrid search on PostgreSQL and pgvector, fusing BM25 and vector similarity with reciprocal rank fusion in SQL.",
+        "Integrated Gemini embeddings for semantic indexing and built a golden-query eval comparing vector, keyword and hybrid search.",
+      ],
     },
     {
       name: "College Resume Builder",
@@ -146,7 +152,14 @@ export const site = {
       role: "Designed and built it",
       stack: ["TypeScript", "React.js", "Tailwind CSS", "PostHog"],
       features: ["Dynamic pagination", "PDF export", "Autosave", "Usage analytics"],
-      pattern: "blocks",
+      highlights: [
+        "Built a client-side CV generator with React, TypeScript and Tailwind CSS, with PostHog for usage analytics.",
+        "Implemented dynamic pagination with useLayoutEffect so content flows correctly across multiple pages.",
+        "Developed a web-to-print export system for accurate PDFs with a consistent layout, and LocalStorage-based state persistence.",
+        "Students have generated more than 1,450 resumes with it.",
+      ],
+      live: "https://cv-builder-canvas-rho.vercel.app/",
+      image: "/projects/college-resume-builder.jpg",
     },
   ] satisfies Project[],
 
