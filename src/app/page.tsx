@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Achievements } from "@/components/Achievements";
 import { LocalTime } from "@/components/ContactLinks";
 import { FeaturedProject } from "@/components/FeaturedProject";
+import { FunFact } from "@/components/FunFact";
 import { Highlight } from "@/components/Highlight";
 import { Header } from "@/components/Header";
 import { Magnetic } from "@/components/Magnetic";
@@ -13,6 +14,7 @@ import { SkillIcon } from "@/components/SkillIcon";
 import { Spotlight } from "@/components/Spotlight";
 import { ContactPanel, SocialIcons } from "@/components/Socials";
 import { Terminal } from "@/components/Terminal";
+import { Tilt } from "@/components/Tilt";
 import { Timeline } from "@/components/Timeline";
 import { site } from "@/data/site";
 import { initials } from "@/lib/initials";
@@ -20,6 +22,13 @@ import { initials } from "@/lib/initials";
 const fullName = `${site.name.first} ${site.name.last}`;
 const NAME_BASE = { wdth: 100, wght: 650 };
 const NAME_PEAK = { wdth: 150, wght: 900 };
+
+// Where each skill was used, for the hover tooltip on the skill list.
+const skillUsage = new Map<string, string[]>();
+const addUsage = (skill: string, where: string) =>
+  skillUsage.set(skill, [...new Set([...(skillUsage.get(skill) ?? []), where])]);
+site.projects.forEach((p) => p.stack.forEach((s) => addUsage(s, p.name)));
+site.experience.forEach((j) => (j.stack ?? []).forEach((s) => addUsage(s, j.company.replace(/\s+(Pvt\.?\s*)?Ltd\.?$/i, ""))));
 
 function Section({
   id,
@@ -60,7 +69,9 @@ export default function Home() {
           <Spotlight />
           <div className="intro-top">
             <div className="portrait-wrap">
-              <Image className="portrait" src={site.photo} alt={`Portrait of ${fullName}`} width={440} height={440} priority />
+              <Tilt max={6}>
+                <Image className="portrait" src={site.photo} alt={`Portrait of ${fullName}`} width={440} height={440} priority />
+              </Tilt>
               <svg className="badge" viewBox="0 0 100 100" aria-hidden="true">
                 <defs>
                   <path id="badge-ring" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" />
@@ -115,12 +126,16 @@ export default function Home() {
             ))}
           </div>
           <dl className="facts">
-            {site.facts.map((f) => (
-              <div key={f.label}>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))}
+            {site.facts.map((f) =>
+              "topics" in f && f.topics ? (
+                <FunFact key={f.label} label={f.label} value={f.value} topics={[...f.topics]} />
+              ) : (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ),
+            )}
           </dl>
         </Section>
 
@@ -179,7 +194,7 @@ export default function Home() {
           </ul>
         </Section>
 
-        <Section id="skills" title="Skills" icon="skills" meta={`${site.stack.reduce((n, g) => n + g.items.length, 0)} skills`}>
+        <Section id="skills" title="Skills" icon="skills" meta="Hover a skill to see where I used it">
           <div className="skills">
             {site.stack.map((g) => (
               <div key={g.group} className="skill-group">
@@ -188,12 +203,21 @@ export default function Home() {
                   <span>{g.items.length}</span>
                 </h3>
                 <ul className="chips">
-                  {g.items.map((item) => (
-                    <li key={item}>
-                      <SkillIcon name={item} />
-                      {item}
-                    </li>
-                  ))}
+                  {g.items.map((item) => {
+                    const used = skillUsage.get(item);
+                    return (
+                      <li
+                        key={item}
+                        tabIndex={used ? 0 : undefined}
+                        data-tip={used ? `Used in ${used.join(", ")}` : undefined}
+                        aria-label={used ? `${item}, used in ${used.join(", ")}` : undefined}
+                      >
+                        <SkillIcon name={item} />
+                        {item}
+                        {used && <span className="chip-dot" aria-hidden="true" />}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}

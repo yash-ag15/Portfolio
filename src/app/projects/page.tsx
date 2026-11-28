@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
-import { ProjectArt } from "@/components/ProjectArt";
-import { ProjectLinks } from "@/components/ProjectLinks";
+import { ProjectsBrowser } from "@/components/ProjectsBrowser";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { StackList } from "@/components/StackList";
 import { site } from "@/data/site";
-import { projectHref } from "@/lib/projects";
 
 const fullName = `${site.name.first} ${site.name.last}`;
 
@@ -38,32 +35,7 @@ export default function ProjectsPage() {
           </p>
         </header>
 
-        <ol className="project-list">
-          {site.projects.map((p, i) => {
-            const href = projectHref(p);
-            return (
-              <li key={p.name} className="project-item" data-has-image={!!p.image} data-reveal="">
-                {p.image && (
-                  <Link className="project-thumb" href={href} tabIndex={-1} aria-hidden="true">
-                    <ProjectArt project={p} />
-                  </Link>
-                )}
-                <div className="project-item-body">
-                  <div className="card-head">
-                    <h2>
-                      <Link href={href}>{p.name}</Link>
-                    </h2>
-                    {i === 0 && <span className="card-badge">Featured</span>}
-                    {p.year && <span className="card-year">{p.year}</span>}
-                  </div>
-                  <p className="card-summary">{p.summary}</p>
-                  <StackList items={p.stack} />
-                  <ProjectLinks project={p} />
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+        <ProjectsBrowser projects={site.projects} />
       </main>
 
       <footer className="footer">

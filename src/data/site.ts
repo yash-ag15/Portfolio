@@ -96,7 +96,18 @@ export const site = {
     { label: "Based in", value: "Indore, India" },
     { label: "Studying", value: "B.Tech Computer Engineering" },
     { label: "Currently", value: "Building Monofolio" },
-    { label: "Away from the keyboard", value: "Watching anime and football" },
+    {
+      label: "Away from the keyboard",
+      value: "Anime and football. Always up for a One Piece theory discussion.",
+      // Conversation starters; the button under this fact cycles through them.
+      topics: [
+        "What is the One Piece, really?",
+        "Who's the strongest Yonko right now?",
+        "What was Joy Boy's promise?",
+        "Who gets the last Road Poneglyph?",
+        "Messi or Ronaldo? Let's settle it.",
+      ],
+    },
   ],
 
   // Skills from your CV. Names must match src/components/SkillIcon.tsx to show a logo.
@@ -146,7 +157,7 @@ export const site = {
     },
     {
       name: "College Resume Builder",
-      summary: "Resume builder used for 1,450+ student resumes",
+      summary: "Academic CV builder for college students",
       description:
         "A client-side CV generator for students. It paginates content across pages as it grows, exports print-accurate PDFs, saves progress in the browser so nothing is lost, and tracks usage with PostHog. Students have generated more than 1,450 resumes with it.",
       role: "Designed and built it",

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { setTheme } from "@/lib/theme";
+import { CommandPalette, openPalette } from "./CommandPalette";
 import { ScrambleLink } from "./Scramble";
 
 const readTheme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
@@ -78,6 +80,7 @@ export function Header({ name }: { name: string }) {
         </nav>
 
         <div className="header-actions">
+          <PaletteButton />
           <ThemeToggle />
           <button
             className="menu-button"
@@ -89,6 +92,7 @@ export function Header({ name }: { name: string }) {
           </button>
         </div>
       </header>
+      <CommandPalette />
 
       <div id="mobile-menu" className="mobile-menu" data-open={open} inert={!open}>
         <nav aria-label="Mobile">
@@ -112,16 +116,21 @@ export function Header({ name }: { name: string }) {
   );
 }
 
-export function setTheme(next: "light" | "dark") {
-  const commit = () => {
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {}
-  };
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (document.startViewTransition && !reduced) document.startViewTransition(commit);
-  else commit();
+const subscribeNothing = () => () => {};
+const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform);
+
+/** Search button that opens the command menu, with its keyboard shortcut. */
+function PaletteButton() {
+  const mac = useSyncExternalStore(subscribeNothing, isMac, () => false);
+  return (
+    <button className="palette-trigger" onClick={openPalette} aria-label="Open command menu" aria-keyshortcuts="Control+K Meta+K">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+      <kbd>{mac ? "⌘K" : "Ctrl K"}</kbd>
+    </button>
+  );
 }
 
 function ThemeToggle() {

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Site } from "@/data/site";
-import { setTheme } from "./Header";
+import { setTheme } from "@/lib/theme";
 
 type Line = { kind: "in" | "out" | "err"; text: string };
 
