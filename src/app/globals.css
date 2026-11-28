@@ -1525,9 +1525,9 @@ a.featured-media:hover .cover {
 }
 .stat-suffix {
   margin-left: 0.04em;
-  font-size: 0.72em;
+  font-size: 0.7em;
   font-weight: 650;
-  vertical-align: 0.22em;
+  vertical-align: baseline;
 }
 .stat-label {
   margin-top: 0.2rem;
@@ -1720,6 +1720,299 @@ a.featured-media:hover .cover {
   }
   .see-more-names {
     display: none;
+  }
+}
+
+/* ─── Open layout: fewer boxes ───────────────────────────── */
+/* Sections sit on the page and are separated by space and hairlines,
+   instead of each living in its own bordered card. */
+
+.button {
+  min-height: 2.3rem;
+  padding: 0 1rem;
+  font-size: 0.8125rem;
+}
+
+.section-icon {
+  width: auto;
+  height: auto;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--graphite);
+}
+
+/* About facts: a plain two-column list */
+.facts {
+  gap: 1rem 2rem;
+  margin-top: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.facts > div {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+/* Featured project: only the screenshot is framed */
+.featured-card {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.featured-card:hover {
+  box-shadow: none;
+}
+.featured-media {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+.featured-body {
+  padding: 1.25rem 0 0;
+}
+.see-more {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.25rem 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.see-more:hover {
+  border: 0;
+  background: none;
+}
+.see-more:hover > span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.see-more-arrow {
+  margin-left: 0.25rem;
+}
+
+/* Project links: small underlined text links */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 200ms;
+}
+.text-link:hover {
+  text-decoration-color: currentColor;
+}
+.text-link svg {
+  transition: transform 250ms var(--ease);
+}
+.text-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Tags: plain words, features separated by small dots */
+.tags {
+  gap: 0.35rem 1rem;
+}
+.tags li {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.8125rem;
+}
+.tags li:not(:has(svg))::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin-right: 0.15rem;
+  border-radius: 50%;
+  background: var(--graphite);
+  opacity: 0.6;
+}
+
+/* Experience: content sits directly on the timeline */
+.job-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.job-card:hover {
+  border: 0;
+  box-shadow: none;
+}
+.timeline::before,
+.timeline::after {
+  top: 1.3rem;
+  bottom: 0.5rem;
+}
+.job-node {
+  top: 1.05rem;
+}
+
+/* Achievements: one row of numbers split by thin dividers */
+.stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+.stat {
+  padding: 0.25rem 1.1rem;
+  border: 0;
+  border-left: 1px solid var(--rule);
+  border-radius: 0;
+  background: none;
+}
+.stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.stat:hover {
+  border-color: var(--rule);
+  transform: none;
+  box-shadow: none;
+}
+.stat-icon {
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  margin-bottom: 0.6rem;
+  background: none;
+}
+.stat-value {
+  font-size: clamp(1.5rem, 3.6vw, 1.85rem);
+}
+
+/* Education: logo and text, no frame */
+.edu-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.edu-card .org-logo {
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+/* Skills: label on the left, icon + name on the right */
+.skills {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+}
+.skill-group {
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.skill-group:last-child:nth-child(odd) {
+  grid-column: auto;
+}
+.skill-group h3 {
+  justify-content: flex-start;
+  font-weight: 500;
+  color: var(--graphite);
+}
+.skill-group h3 span {
+  display: none;
+}
+.chips {
+  gap: 0.45rem 1.15rem;
+}
+.chips li {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.875rem;
+}
+.chips li:hover {
+  transform: none;
+}
+
+/* Contact: open text, links as a simple two-column list */
+.contact-card {
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.contact-card::before {
+  display: none;
+}
+.social-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  margin-top: 0.75rem;
+}
+.social-tile {
+  padding: 0.7rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: none;
+}
+.social-tile:hover {
+  border-color: var(--ink);
+  transform: none;
+  box-shadow: none;
+}
+.social-icon {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+}
+.social-tile:hover .social-icon {
+  background: none;
+  color: inherit;
+}
+
+@media (max-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 0;
+  }
+  .stat:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .skill-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .social-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .social-tile {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+  }
+  .social-arrow,
+  .social-hint {
+    display: inline;
+  }
+  .edu-card:has(.org-logo) {
+    grid-template-columns: auto minmax(0, 1fr);
   }
 }
 

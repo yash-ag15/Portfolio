@@ -184,6 +184,7 @@ export const site = {
       dates: "2024 – 2028",
       location: "Indore, India",
       grade: "CGPA 8.92",
+      logo: "/logos/sgsits.png",
     },
   ] as Education[],
 

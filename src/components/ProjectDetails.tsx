@@ -1,5 +1,5 @@
 import type { Project } from "@/data/site";
-import { Magnetic } from "./Magnetic";
+import { ArrowUpRight } from "./Icons";
 import { SkillIcon } from "./SkillIcon";
 
 /** Description, role, features, tech and links for one project. */
@@ -41,20 +41,18 @@ export function ProjectDetails({ project: p }: { project: Project }) {
         )}
       </dl>
       {(p.live || p.source) && (
-        <div className="actions">
+        <div className="project-links">
           {p.live && (
-            <Magnetic>
-              <a className="button button-solid" href={p.live} target="_blank" rel="noreferrer">
-                Visit live site
-              </a>
-            </Magnetic>
+            <a className="text-link" href={p.live} target="_blank" rel="noreferrer">
+              Visit site
+              <ArrowUpRight size={13} />
+            </a>
           )}
           {p.source && (
-            <Magnetic>
-              <a className="button" href={p.source} target="_blank" rel="noreferrer">
-                View source code
-              </a>
-            </Magnetic>
+            <a className="text-link" href={p.source} target="_blank" rel="noreferrer">
+              Source code
+              <ArrowUpRight size={13} />
+            </a>
           )}
         </div>
       )}
