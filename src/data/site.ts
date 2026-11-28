@@ -80,6 +80,12 @@ export const site = {
   resume: "/resume.pdf", // drop your PDF into /public/resume.pdf
   // Your photo, in /public. A square crop with your face near the middle works best.
   photo: "/me.jpg",
+  // Optional character image for the landing page, standing in front of your name
+  // (like the reference design). Use a PNG with a transparent background that you
+  // have the rights to, e.g. "/hero.png" in /public. Empty = the straw hat on your name.
+  heroImage: "",
+  // Line under the name on the landing page.
+  tagline: "Building backend systems, SQL tools and AI-powered products.",
   status: "Open to full-time roles and freelance work",
 
   // Wrap phrases in **double stars** to give them a marker highlight.

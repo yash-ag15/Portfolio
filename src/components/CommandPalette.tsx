@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { projectHref } from "@/lib/projects";
+import { HOME } from "@/lib/routes";
 import { toggleTheme } from "@/lib/theme";
 
 type Command = { id: string; group: string; label: string; hint?: string; run: () => void | "keep-open" };
@@ -46,12 +47,13 @@ export function CommandPalette() {
 
   const commands = useMemo<Command[]>(() => {
     const goSection = (id: string) => () => {
-      if (pathname === "/") document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-      else router.push(`/#${id}`);
+      if (pathname === HOME) document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      else router.push(`${HOME}#${id}`);
     };
     const external = (href: string) => () => void window.open(href, "_blank", "noopener");
     return [
       ...SECTIONS.map(([id, label]) => ({ id: `s-${id}`, group: "Go to", label, run: goSection(id) })),
+      { id: "g-landing", group: "Go to", label: "Landing page", hint: "/", run: () => router.push("/") },
       { id: "p-all", group: "Projects", label: "All projects", hint: "/projects", run: () => router.push("/projects") },
       ...site.projects.map((p) => ({
         id: `p-${p.name}`,

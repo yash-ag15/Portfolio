@@ -32,7 +32,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const next = site.projects[(index + 1) % site.projects.length];
 
   return (
-    <>
+    <div className="site">
       <Header name={fullName} />
 
       <main className="page project-page">
@@ -129,6 +129,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <Link href="/projects">All projects</Link>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

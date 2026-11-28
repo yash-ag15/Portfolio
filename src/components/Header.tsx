@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { HOME } from "@/lib/routes";
 import { setTheme } from "@/lib/theme";
 import { CommandPalette, openPalette } from "./CommandPalette";
 import { ScrambleLink } from "./Scramble";
@@ -25,7 +26,7 @@ const links = [
 /** Floating header bar. On the home page it highlights the section you're reading. */
 export function Header({ name }: { name: string }) {
   const pathname = usePathname();
-  const home = pathname === "/";
+  const home = pathname === HOME;
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -62,12 +63,12 @@ export function Header({ name }: { name: string }) {
   }, [home]);
 
   const current = home ? section : pathname.startsWith("/projects") ? "projects" : null;
-  const href = (id: string) => (home ? `#${id}` : `/#${id}`);
+  const href = (id: string) => (home ? `#${id}` : `${HOME}#${id}`);
 
   return (
     <>
       <header className="header" data-scrolled={scrolled || open}>
-        <Link href="/" className="header-name">
+        <Link href={HOME} className="header-name">
           {name}
         </Link>
 

@@ -2665,6 +2665,274 @@ kbd {
   }
 }
 
+/* ─── Landing page (/) ────────────────────────────────────── */
+/* Always black, whatever the theme. Local colour tokens make the shared
+   pieces inside (social icons, spotlight) render white-on-black too. */
+.landing {
+  --paper: #000;
+  --ink: #fff;
+  --graphite: #a3a3a3;
+  --rule: #2e2e2e;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+.landing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1.1px, transparent 1.3px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 85%);
+}
+.landing .spotlight {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  translate: none;
+}
+
+.landing-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+.landing-mark {
+  justify-self: start;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.landing-role {
+  display: flex;
+  gap: 0.9rem;
+  font-weight: 600;
+}
+.landing-role span {
+  font-weight: 400;
+  color: var(--graphite);
+}
+.landing-status {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.85rem 0.35rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.landing .status-dot {
+  background: #22c55e;
+}
+.landing .status-dot::after {
+  border-color: #22c55e;
+}
+
+.landing-center {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+.landing-name {
+  font-size: clamp(4rem, 15vw, 15rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 100;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+}
+.landing-name .rubber-line {
+  display: block;
+}
+.landing-tagline {
+  max-width: 34rem;
+  margin-top: 0.75rem;
+  font-family: var(--serif);
+  font-size: clamp(1.0625rem, 1.6vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--graphite);
+}
+/* "Enter portfolio": text with a round arrow button that fills on hover */
+.landing-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+  padding: 0.35rem 0.35rem 0.35rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 300ms;
+}
+.landing-enter:hover,
+.landing-enter:focus-visible {
+  border-color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.landing-enter-circle {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  border-radius: 50%;
+  transition:
+    background-color 300ms,
+    color 300ms,
+    border-color 300ms;
+}
+.landing-enter-circle svg {
+  transition: transform 400ms var(--ease);
+}
+.landing-enter:hover .landing-enter-circle,
+.landing-enter:focus-visible .landing-enter-circle {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.landing-enter:hover .landing-enter-circle svg {
+  transform: translateX(3px);
+}
+.landing-hint {
+  font-size: 0.75rem;
+  color: var(--graphite);
+}
+.landing-hint kbd {
+  color: var(--ink);
+}
+
+.landing-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+.landing-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+.landing .icon-row {
+  margin-top: 0;
+}
+.landing .icon-btn {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+.landing .icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+.landing-resume {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
+}
+.landing-resume:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 640px) {
+  .landing-top {
+    grid-template-columns: auto 1fr;
+  }
+  .landing-role {
+    justify-self: end;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 0.6rem;
+    font-size: 0.8125rem;
+    text-align: right;
+  }
+  .landing-status {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .landing-name {
+    font-size: clamp(3.25rem, 18vw, 6rem);
+  }
+  .landing-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ─── Landing: straw hat on the name / optional figure ──── */
+/* Same font size as the name, so the hat scales with it (sizes in em). */
+.landing-name-wrap {
+  position: relative;
+  font-size: clamp(3.25rem, 9.5vw, 9.5rem);
+}
+.landing-name-wrap .landing-name {
+  font-size: 1em;
+}
+.landing-hat {
+  position: absolute;
+  top: -0.5em;
+  left: calc(50% - 1.5em);
+  width: 1.25em;
+  height: auto;
+  rotate: -13deg;
+  filter: drop-shadow(0 0.06em 0.08em rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+  animation: hat-drop 1100ms var(--ease) 500ms both;
+  transition: translate 500ms var(--ease), rotate 500ms var(--ease);
+}
+.landing-name-wrap:hover .landing-hat {
+  translate: 0 -0.12em;
+  rotate: -20deg;
+}
+@keyframes hat-drop {
+  from {
+    opacity: 0;
+    translate: 0 -0.8em;
+    rotate: 25deg;
+  }
+}
+
+/* A user-supplied character stands in front of the name */
+.landing-figure {
+  position: absolute;
+  left: 50%;
+  bottom: -0.25em;
+  height: 1.9em;
+  width: auto;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .landing-name-wrap {
+    font-size: clamp(2.75rem, 15vw, 4.5rem);
+  }
+}
+
 /* ─── Responsive ─────────────────────────────────────────── */
 @media (max-width: 640px) {
   .header-nav {
