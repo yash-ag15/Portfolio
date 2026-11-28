@@ -18,6 +18,8 @@ export type Project = {
   highlights?: string[];
   live?: string;
   source?: string;
+  /** More links, e.g. [{ label: "Frontend code", href: "..." }]. Optional. */
+  links?: { label: string; href: string }[];
   /** Optional screenshot in /public, e.g. "/projects/meetai.jpg". Projects without one show no image. */
   image?: string;
 };
@@ -168,6 +170,29 @@ export const site = {
       live: "https://dhruva-sandy.vercel.app/",
       source: "https://github.com/ranushka20/dhruva-antarctic-digital-twin",
       image: "/projects/dhruva.jpg",
+    },
+    {
+      name: "Chat Hub",
+      year: "2026",
+      summary: "Real-time chat app with groups, presence and read receipts",
+      description:
+        "A full-stack real-time chat app. People can message one to one or in groups, send friend requests, share images, and see who's online, who's typing and when a message has been seen. The backend is a Spring Boot service with WebSockets, JWT authentication and PostgreSQL; the frontend is built in React.",
+      role: "Designed and built it, backend and frontend",
+      stack: ["Java", "Spring Boot", "PostgreSQL", "React.js", "Tailwind CSS", "Cloudinary"],
+      features: ["One-to-one and group chats", "Friend requests", "Online presence", "Typing indicators", "Read receipts", "Image sharing"],
+      highlights: [
+        "Built a Spring Boot backend with REST APIs and STOMP over WebSockets, so messages arrive instantly in one-to-one and group chats.",
+        "Secured both the REST endpoints and the WebSocket connection with Spring Security and JWT authentication.",
+        "Added live presence, typing indicators and seen status, plus friend requests and group member management.",
+        "Stored users, chats and messages in PostgreSQL with Spring Data JPA, and handled image uploads through Cloudinary.",
+        "Built the React frontend with Vite and Tailwind CSS, using a SockJS/STOMP client for real-time updates.",
+      ],
+      live: "https://chat-hub-green.vercel.app/",
+      links: [
+        { label: "Frontend code", href: "https://github.com/yash-ag15/chat-app-frontend" },
+        { label: "Backend code", href: "https://github.com/yash-ag15/chat-app" },
+      ],
+      image: "/projects/chat-hub.jpg",
     },
     {
       name: "meetAI",

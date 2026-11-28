@@ -63,7 +63,7 @@ export function Header({ name }: { name: string }) {
   }, [home]);
 
   const current = home ? section : pathname.startsWith("/projects") ? "projects" : null;
-  const href = (id: string) => (home ? `#${id}` : `${HOME}#${id}`);
+  const href = (id: string) => (home ? `#${id}` : `/#${id}`);
 
   return (
     <>

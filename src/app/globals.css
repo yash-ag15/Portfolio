@@ -2772,7 +2772,24 @@ kbd {
   line-height: 1.5;
   color: var(--graphite);
 }
-/* Thin line that fills while the landing page waits, then the portfolio opens */
+/* The intro is an overlay on top of the portfolio, wiping up to reveal it */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  min-height: 0;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 900ms var(--ease-io, cubic-bezier(0.76, 0, 0.24, 1));
+}
+:root[data-intro="skip"] .loader {
+  display: none;
+}
+.loader[data-state="leaving"] {
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+
+/* Thin line that fills while the intro waits, then the portfolio is revealed */
 .auto-enter {
   width: min(14rem, 60vw);
   height: 2px;

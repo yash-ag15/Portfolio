@@ -27,6 +27,12 @@ export function ProjectLinks({ project: p, readMore = true }: { project: Project
           <ArrowUpRight size={13} />
         </a>
       )}
+      {p.links?.map((l) => (
+        <a key={l.href} className="text-link is-quiet" href={l.href} target="_blank" rel="noreferrer">
+          {l.label}
+          <ArrowUpRight size={13} />
+        </a>
+      ))}
     </div>
   );
 }

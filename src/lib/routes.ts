@@ -1,5 +1,5 @@
-/** Where the portfolio itself lives. "/" is the black landing page. */
-export const HOME = "/portfolio";
+/** Where the portfolio lives. The black intro plays over it as a loader on page load. */
+export const HOME = "/";
 
-/** Link to a section of the portfolio, e.g. section("projects") → "/portfolio#projects". */
-export const section = (id: string) => `${HOME}#${id}`;
+/** Link to a section of the portfolio, e.g. section("projects") → "/#projects". */
+export const section = (id: string) => `/#${id}`;

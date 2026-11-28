@@ -1,6 +1,7 @@
 import {
   siBun,
   siC,
+  siCloudinary,
   siDocker,
   siDrizzle,
   siGit,
@@ -52,6 +53,7 @@ const BRANDS: Record<string, Brand> = {
   "Tailwind CSS": siTailwindcss,
   Prisma: siPrisma,
   Vite: siVite,
+  Cloudinary: siCloudinary,
   "Three.js": siThreedotjs,
   "React Query": siReactquery,
   "Gemini Embeddings": siGooglegemini,

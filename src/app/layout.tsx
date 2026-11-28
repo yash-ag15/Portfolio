@@ -40,8 +40,10 @@ export const viewport: Viewport = {
   ],
 };
 
-// Runs before paint so the saved theme never flashes the wrong colours.
-const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t}catch(e){}})()`;
+// Runs before paint: applies the saved theme (no flash of the wrong colours), and
+// marks the page so the intro loader is skipped when the visitor came back with
+// Back/Forward or arrived from another page of this site.
+const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t;var n=performance.getEntriesByType('navigation')[0],k=n&&n.type,r=document.referrer,s=false;try{s=!!r&&new URL(r).origin===location.origin}catch(e){}if(k==='back_forward'||(k==='navigate'&&s))d.dataset.intro='skip'}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
