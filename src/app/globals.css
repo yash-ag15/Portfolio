@@ -2016,6 +2016,42 @@ a.featured-media:hover .cover {
   }
 }
 
+/* "See more projects" in the corner of the Projects heading */
+.section-meta:has(.section-link) {
+  flex: none;
+}
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.section-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.section-link-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding-inline: 0.3rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+.section-link svg {
+  transition: transform 250ms var(--ease);
+}
+.section-link:hover svg {
+  transform: translateX(3px);
+}
+
 /* ─── Responsive ─────────────────────────────────────────── */
 @media (max-width: 640px) {
   .header-nav {

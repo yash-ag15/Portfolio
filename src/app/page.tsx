@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Achievements } from "@/components/Achievements";
 import { LocalTime } from "@/components/ContactLinks";
 import { FeaturedProject } from "@/components/FeaturedProject";
@@ -28,7 +29,7 @@ function Section({
   id: string;
   title: string;
   icon: SectionIconName;
-  meta?: string;
+  meta?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
@@ -102,7 +103,22 @@ export default function Home() {
           </dl>
         </Section>
 
-        <Section id="projects" title="Projects" icon="projects" meta={`${site.projects.length} in total`}>
+        <Section
+          id="projects"
+          title="Projects"
+          icon="projects"
+          meta={
+            site.projects.length > 1 && (
+              <Link href="/projects" className="section-link">
+                See more projects
+                <span className="section-link-count">{site.projects.length - 1}</span>
+                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                </svg>
+              </Link>
+            )
+          }
+        >
           <FeaturedProject projects={site.projects} />
         </Section>
 

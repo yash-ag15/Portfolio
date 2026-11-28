@@ -78,7 +78,7 @@ export const site = {
   location: "Indore, India",
   timezone: "Asia/Kolkata",
   url: "https://yashagrawal.dev", // used for SEO metadata
-  email: "hello@yashagrawal.dev",
+  email: "yashagrawal1215@gmail.com",
   resume: "/resume.pdf", // drop your PDF into /public/resume.pdf
   // Your photo, in /public. A square crop with your face near the middle works best.
   photo: "/me.jpg",
@@ -189,10 +189,10 @@ export const site = {
   ] as Education[],
 
   socials: [
-    { kind: "linkedin", label: "LinkedIn", handle: "in/yashagrawal", href: "https://www.linkedin.com/in/yashagrawal" },
-    { kind: "github", label: "GitHub", handle: "@yashagrawal", href: "https://github.com/yashagrawal" },
+    { kind: "linkedin", label: "LinkedIn", handle: "in/yash-agrawal15", href: "https://www.linkedin.com/in/yash-agrawal15/" },
+    { kind: "github", label: "GitHub", handle: "@yash-ag15", href: "https://github.com/yash-ag15" },
     { kind: "discord", label: "Discord", handle: "yashagrawal" },
-    { kind: "x", label: "X", handle: "@yashagrawal", href: "https://x.com/yashagrawal" },
+    { kind: "x", label: "X", handle: "@yashagbuilds", href: "https://x.com/yashagbuilds" },
     { kind: "instagram", label: "Instagram", handle: "@yashagrawal", href: "https://www.instagram.com/yashagrawal" },
   ] satisfies Social[],
 };
