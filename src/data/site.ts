@@ -82,8 +82,11 @@ export const site = {
   photo: "/me.jpg",
   // Optional character image for the landing page, standing in front of your name
   // (like the reference design). Use a PNG with a transparent background that you
-  // have the rights to, e.g. "/hero.png" in /public. Empty = the straw hat on your name.
+  // have the rights to, e.g. "/hero.png" in /public. Empty = nothing.
   heroImage: "",
+  // Image shown faded and in black and white behind your name on the landing page.
+  // Empty = no background image. (The current image was supplied by you.)
+  nameBackdrop: "/landing-bg.jpg",
   // Line under the name on the landing page.
   tagline: "Building backend systems, SQL tools and AI-powered products.",
   status: "Open to full-time roles and freelance work",

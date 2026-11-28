@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { EnterKey } from "@/components/EnterKey";
 import { RubberText } from "@/components/RubberText";
+import { Sea } from "@/components/Sea";
 import { SocialIcons } from "@/components/Socials";
 import { Spotlight } from "@/components/Spotlight";
-import { StrawHat } from "@/components/StrawHat";
 import { site } from "@/data/site";
 import { HOME } from "@/lib/routes";
 
@@ -19,6 +19,7 @@ export default function Landing() {
     <main className="landing">
       <Spotlight />
       <EnterKey href={HOME} />
+      <Sea />
 
       <header className="landing-top">
         <p className="landing-mark">YA</p>
@@ -34,6 +35,10 @@ export default function Landing() {
 
       <div className="landing-center">
         <div className="landing-name-wrap" data-has-image={!!site.heroImage}>
+          {site.nameBackdrop && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="landing-backdrop" src={site.nameBackdrop} alt="" />
+          )}
           <RubberText
             as="h1"
             lines={[site.name.first, site.name.last]}
@@ -42,11 +47,9 @@ export default function Landing() {
             peak={NAME_PEAK}
             radius={280}
           />
-          {site.heroImage ? (
+          {site.heroImage && (
             // eslint-disable-next-line @next/next/no-img-element
             <img className="landing-figure" src={site.heroImage} alt="" />
-          ) : (
-            <StrawHat className="landing-hat" />
           )}
         </div>
         <p className="landing-tagline">{site.tagline}</p>
