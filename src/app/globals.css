@@ -2772,55 +2772,29 @@ kbd {
   line-height: 1.5;
   color: var(--graphite);
 }
-/* "Enter portfolio": text with a round arrow button that fills on hover */
-.landing-enter {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.9rem;
-  margin-top: 0.75rem;
-  padding: 0.35rem 0.35rem 0.35rem 1.25rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color 300ms;
-}
-.landing-enter:hover,
-.landing-enter:focus-visible {
-  border-color: color-mix(in srgb, var(--ink) 55%, transparent);
-}
-.landing-enter-circle {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+/* Thin line that fills while the landing page waits, then the portfolio opens */
+.auto-enter {
+  width: min(14rem, 60vw);
+  height: 2px;
+  margin-top: 1.25rem;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
-  border-radius: 50%;
-  transition:
-    background-color 300ms,
-    color 300ms,
-    border-color 300ms;
+  border-radius: 2px;
+  background: var(--rule);
 }
-.landing-enter-circle svg {
-  transition: transform 400ms var(--ease);
-}
-.landing-enter:hover .landing-enter-circle,
-.landing-enter:focus-visible .landing-enter-circle {
+.auto-enter-bar {
+  display: block;
+  height: 100%;
   background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  transform-origin: left;
+  animation: auto-enter linear forwards;
 }
-.landing-enter:hover .landing-enter-circle svg {
-  transform: translateX(3px);
-}
-.landing-hint {
-  font-size: 0.75rem;
-  color: var(--graphite);
-}
-.landing-hint kbd {
-  color: var(--ink);
+@keyframes auto-enter {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .landing-bottom {

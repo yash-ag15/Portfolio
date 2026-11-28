@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { EnterKey } from "@/components/EnterKey";
+import { AutoEnter } from "@/components/AutoEnter";
 import { RubberText } from "@/components/RubberText";
 import { Sea } from "@/components/Sea";
 import { SocialIcons } from "@/components/Socials";
@@ -12,13 +11,12 @@ const NAME_PEAK = { wdth: 125, wght: 900 };
 
 /**
  * The landing page: a full black screen with the name in giant letters.
- * "Enter portfolio" (or the Enter key) opens the portfolio itself.
+ * After a few seconds it opens the portfolio on its own (a click or key press skips the wait).
  */
 export default function Landing() {
   return (
     <main className="landing">
       <Spotlight />
-      <EnterKey href={HOME} />
       <Sea />
 
       <header className="landing-top">
@@ -54,17 +52,7 @@ export default function Landing() {
         </div>
         <p className="landing-tagline">{site.tagline}</p>
 
-        <Link href={HOME} className="landing-enter">
-          <span className="landing-enter-text">Enter portfolio</span>
-          <span className="landing-enter-circle" aria-hidden="true">
-            <svg viewBox="0 0 16 16" width="16" height="16">
-              <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" />
-            </svg>
-          </span>
-        </Link>
-        <p className="landing-hint">
-          or press <kbd>Enter</kbd>
-        </p>
+        <AutoEnter href={HOME} />
       </div>
 
       <footer className="landing-bottom">
