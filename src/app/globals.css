@@ -2052,9 +2052,9 @@ a.featured-media:hover .cover {
   transform: translateX(3px);
 }
 
-/* ─── Custom cursor (drawn by the system, so it never lags) ── */
+/* ─── Straw-hat cursor (drawn by the system, so it never lags) ── */
 html {
-  cursor: url("/cursors/arrow.svg") 6 3, auto;
+  cursor: url("/cursors/straw-hat.svg") 16 16, auto;
 }
 a,
 button,
@@ -2063,17 +2063,56 @@ label,
 [role="button"],
 .text-link,
 .social-tile {
-  cursor: url("/cursors/pointer.svg") 6 3, pointer;
+  cursor: url("/cursors/straw-hat-pointer.svg") 16 16, pointer;
 }
 input,
 textarea {
   cursor: text;
 }
-:root[data-theme="dark"] {
-  cursor: url("/cursors/arrow-dark.svg") 6 3, auto;
+/* While scrolling, HatCursor sets data-hat to spin the hat in the wind. */
+:root[data-hat="1"],
+:root[data-hat="1"] * {
+  cursor: url("/cursors/hat/1.svg") 16 16, auto !important;
 }
-:root[data-theme="dark"] :is(a, button, summary, label, [role="button"], .text-link, .social-tile) {
-  cursor: url("/cursors/pointer-dark.svg") 6 3, pointer;
+:root[data-hat="2"],
+:root[data-hat="2"] * {
+  cursor: url("/cursors/hat/2.svg") 16 16, auto !important;
+}
+:root[data-hat="3"],
+:root[data-hat="3"] * {
+  cursor: url("/cursors/hat/3.svg") 16 16, auto !important;
+}
+:root[data-hat="4"],
+:root[data-hat="4"] * {
+  cursor: url("/cursors/hat/4.svg") 16 16, auto !important;
+}
+:root[data-hat="5"],
+:root[data-hat="5"] * {
+  cursor: url("/cursors/hat/5.svg") 16 16, auto !important;
+}
+:root[data-hat="6"],
+:root[data-hat="6"] * {
+  cursor: url("/cursors/hat/6.svg") 16 16, auto !important;
+}
+:root[data-hat="7"],
+:root[data-hat="7"] * {
+  cursor: url("/cursors/hat/7.svg") 16 16, auto !important;
+}
+:root[data-hat="8"],
+:root[data-hat="8"] * {
+  cursor: url("/cursors/hat/8.svg") 16 16, auto !important;
+}
+:root[data-hat="9"],
+:root[data-hat="9"] * {
+  cursor: url("/cursors/hat/9.svg") 16 16, auto !important;
+}
+:root[data-hat="10"],
+:root[data-hat="10"] * {
+  cursor: url("/cursors/hat/10.svg") 16 16, auto !important;
+}
+:root[data-hat="11"],
+:root[data-hat="11"] * {
+  cursor: url("/cursors/hat/11.svg") 16 16, auto !important;
 }
 
 /* ─── Hero spotlight ─────────────────────────────────────── */

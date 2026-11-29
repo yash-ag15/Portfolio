@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anybody, Newsreader } from "next/font/google";
 import { site } from "@/data/site";
+import { HatCursor } from "@/components/HatCursor";
 import { plain } from "@/components/Highlight";
 import "./globals.css";
 
@@ -51,7 +52,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <HatCursor />
+      </body>
     </html>
   );
 }
