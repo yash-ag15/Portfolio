@@ -77,6 +77,13 @@ export function CommandPalette() {
       ...site.socials
         .filter((s) => s.href)
         .map((s) => ({ id: `c-${s.kind}`, group: "Contact", label: `Open ${s.label}`, hint: s.handle, run: external(s.href!) })),
+      ...site.codingProfiles.map((p) => ({
+        id: `p-${p.kind}`,
+        group: "Coding profiles",
+        label: `Open ${p.label}`,
+        hint: p.handle,
+        run: external(p.href),
+      })),
       { id: "g-resume", group: "General", label: "Download resume", run: external(site.resume) },
       { id: "g-theme", group: "General", label: "Switch light / dark theme", run: toggleTheme },
     ];

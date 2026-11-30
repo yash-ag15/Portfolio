@@ -6,7 +6,7 @@ import { setTheme } from "@/lib/theme";
 
 type Line = { kind: "in" | "out" | "err"; text: string };
 
-const COMMANDS = ["help", "about", "projects", "skills", "experience", "contact", "socials", "resume", "theme", "whoami", "ls", "date", "echo", "clear"];
+const COMMANDS = ["help", "about", "projects", "skills", "experience", "contact", "socials", "profiles", "resume", "theme", "whoami", "ls", "date", "echo", "clear"];
 const SUGGESTED = ["help", "about", "projects", "contact", "sudo hire yash"];
 
 export function Terminal({ site, user }: { site: Site; user: string }) {
@@ -42,6 +42,7 @@ export function Terminal({ site, user }: { site: Site; user: string }) {
           "experience   where I've worked",
           "contact      how to reach me",
           "socials      where else to find me",
+          "profiles     my LeetCode and CodeChef",
           "resume       download my resume",
           "theme        invert the colours",
           "clear        clear the screen",
@@ -60,6 +61,10 @@ export function Terminal({ site, user }: { site: Site; user: string }) {
         return out(`Email: ${site.email}`, "Or type 'socials' for other places to find me.");
       case "socials":
         return out(...site.socials.map((s) => `${s.label.padEnd(11)}${s.href ?? `${s.handle} (username)`}`));
+      case "profiles":
+      case "leetcode":
+      case "codechef":
+        return out(...site.codingProfiles.map((p) => `${p.label.padEnd(11)}${p.href}`));
       case "resume":
       case "cv":
         window.open(site.resume, "_blank");

@@ -3061,3 +3061,14 @@ kbd {
     animation: none !important;
   }
 }
+
+/* ─── Coding profiles (under Achievements) ───────────────── */
+.profiles {
+  margin-top: 2.25rem;
+}
+.profiles-title {
+  margin: 0 0 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--graphite);
+}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Achievements } from "@/components/Achievements";
+import { CodingProfiles } from "@/components/CodingProfiles";
 import { LocalTime } from "@/components/ContactLinks";
 import { FeaturedProject } from "@/components/FeaturedProject";
 import { FunFact } from "@/components/FunFact";
@@ -166,6 +167,7 @@ export default function Home() {
 
         <Section id="achievements" title="Achievements" icon="achievements">
           <Achievements items={site.achievements} />
+          <CodingProfiles profiles={site.codingProfiles} />
         </Section>
 
         <Section id="education" title="Education" icon="education">

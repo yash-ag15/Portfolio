@@ -72,6 +72,17 @@ export type Social = {
   href?: string;
 };
 
+export type ProfileKind = "leetcode" | "codechef";
+
+export type CodingProfile = {
+  kind: ProfileKind;
+  label: string;
+  handle: string;
+  href: string;
+  /** Short line under the handle, e.g. your rating. Optional. */
+  note?: string;
+};
+
 export const site = {
   name: { first: "Yash", last: "Agrawal" },
   role: "Software engineer",
@@ -255,6 +266,24 @@ export const site = {
     { value: 8.92, decimals: 2, label: "CGPA", detail: "B.Tech in Computer Engineering", icon: "cap" },
     { value: 1413, label: "Max rating on CodeChef", detail: "2-star coder", icon: "chart" },
   ] satisfies Achievement[],
+
+  // Competitive programming profiles, shown under Achievements.
+  // TODO: replace the placeholder usernames with your real ones.
+  codingProfiles: [
+    {
+      kind: "leetcode",
+      label: "LeetCode",
+      handle: "your-leetcode-username",
+      href: "https://leetcode.com/u/your-leetcode-username/",
+    },
+    {
+      kind: "codechef",
+      label: "CodeChef",
+      handle: "your-codechef-username",
+      href: "https://www.codechef.com/users/your-codechef-username",
+      note: "Max rating 1413 · 2★",
+    },
+  ] satisfies CodingProfile[],
 
   education: [
     {
