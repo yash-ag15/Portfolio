@@ -4,7 +4,7 @@ import { Header } from "@/components/Header";
 import { ProjectsBrowser } from "@/components/ProjectsBrowser";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { site } from "@/data/site";
-import { HOME, section } from "@/lib/routes";
+import { HOME } from "@/lib/routes";
 
 const fullName = `${site.name.first} ${site.name.last}`;
 
@@ -21,7 +21,7 @@ export default function ProjectsPage() {
       <ScrollReveal />
 
       <main className="page projects-page">
-        <Link href={section("projects")} className="back">
+        <Link href={HOME} className="back">
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
             <path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" strokeWidth="1.5" />
           </svg>

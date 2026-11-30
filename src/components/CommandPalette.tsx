@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { projectHref } from "@/lib/projects";
-import { HOME } from "@/lib/routes";
+import { isHomePath, jumpToSection, sectionHref, type SectionId } from "@/lib/routes";
 import { toggleTheme } from "@/lib/theme";
 
 type Command = { id: string; group: string; label: string; hint?: string; run: () => void | "keep-open" };
@@ -12,9 +12,9 @@ type Command = { id: string; group: string; label: string; hint?: string; run: (
 /** Opens the command menu from anywhere (e.g. the header button). */
 export const openPalette = () => window.dispatchEvent(new Event("palette:open"));
 
+// Projects isn't listed here: it has its own page, under "All projects".
 const SECTIONS = [
   ["about", "About"],
-  ["projects", "Projects"],
   ["experience", "Experience"],
   ["achievements", "Achievements"],
   ["education", "Education"],
@@ -46,9 +46,9 @@ export function CommandPalette() {
   };
 
   const commands = useMemo<Command[]>(() => {
-    const goSection = (id: string) => () => {
-      if (pathname === HOME) document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-      else router.push(`/#${id}`);
+    const goSection = (id: SectionId) => () => {
+      if (isHomePath(pathname)) jumpToSection(id);
+      else router.push(sectionHref(id));
     };
     const external = (href: string) => () => void window.open(href, "_blank", "noopener");
     return [

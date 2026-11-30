@@ -15,11 +15,13 @@ import { SectionIcon, type SectionIconName } from "@/components/SectionIcon";
 import { SkillIcon } from "@/components/SkillIcon";
 import { Spotlight } from "@/components/Spotlight";
 import { ContactPanel, SocialIcons } from "@/components/Socials";
+import { SectionLink, SectionScroll } from "@/components/SectionLink";
 import { Terminal } from "@/components/Terminal";
 import { Tilt } from "@/components/Tilt";
 import { Timeline } from "@/components/Timeline";
 import { site } from "@/data/site";
 import { initials } from "@/lib/initials";
+import type { SectionId } from "@/lib/routes";
 
 const fullName = `${site.name.first} ${site.name.last}`;
 const NAME_BASE = { wdth: 100, wght: 650 };
@@ -57,15 +59,17 @@ function Section({
   );
 }
 
-export default function Home() {
+/** The one-page portfolio. Rendered at "/" and at each section URL, e.g. /about. */
+export function HomePage({ section }: { section?: SectionId }) {
   return (
     <div className="site">
       <Loader />
-      <a href="#about" className="skip-link">
+      <SectionLink to="about" className="skip-link">
         Skip to content
-      </a>
+      </SectionLink>
       <Header name={fullName} />
       <ScrollReveal />
+      <SectionScroll section={section} />
 
       <main id="top" className="page">
         <section className="intro" aria-label="Introduction">
@@ -110,9 +114,9 @@ export default function Home() {
 
           <div className="actions">
             <Magnetic>
-              <a className="button button-solid" href="#contact">
+              <SectionLink to="contact" className="button button-solid">
                 Get in touch
-              </a>
+              </SectionLink>
             </Magnetic>
             <Magnetic>
               <a className="button" href={site.resume} download>
@@ -259,7 +263,7 @@ export default function Home() {
           <p className="footer-time">
             <LocalTime timezone={site.timezone} /> IST
           </p>
-          <a href="#top">Back to top</a>
+          <SectionLink to={null}>Back to top</SectionLink>
         </div>
       </footer>
     </div>

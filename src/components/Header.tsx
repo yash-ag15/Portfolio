@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { HOME } from "@/lib/routes";
+import { isHomePath, isSection, sectionHref } from "@/lib/routes";
 import { setTheme } from "@/lib/theme";
 import { CommandPalette, openPalette } from "./CommandPalette";
 import { ScrambleLink } from "./Scramble";
+import { SectionLink, sectionClick } from "./SectionLink";
 
 const readTheme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 const subscribeTheme = (cb: () => void) => {
@@ -26,7 +27,7 @@ const links = [
 /** Floating header bar. On the home page it highlights the section you're reading. */
 export function Header({ name }: { name: string }) {
   const pathname = usePathname();
-  const home = pathname === HOME;
+  const home = isHomePath(pathname);
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -63,18 +64,20 @@ export function Header({ name }: { name: string }) {
   }, [home]);
 
   const current = home ? section : pathname.startsWith("/projects") ? "projects" : null;
-  const href = (id: string) => (home ? `#${id}` : `/#${id}`);
+  // Sections scroll in place on the home page (URL becomes e.g. /about); Projects opens /projects.
+  const href = (id: string) => (isSection(id) ? sectionHref(id) : `/${id}`);
+  const click = (id: string) => (isSection(id) ? sectionClick(id) : undefined);
 
   return (
     <>
       <header className="header" data-scrolled={scrolled || open}>
-        <Link href={HOME} className="header-name">
+        <SectionLink to={null} className="header-name">
           {name}
-        </Link>
+        </SectionLink>
 
         <nav aria-label="Main" className="header-nav">
           {links.map((l) => (
-            <ScrambleLink key={l.id} href={href(l.id)} current={current === l.id}>
+            <ScrambleLink key={l.id} href={href(l.id)} current={current === l.id} onClick={click(l.id)}>
               {l.label}
             </ScrambleLink>
           ))}
@@ -101,7 +104,10 @@ export function Header({ name }: { name: string }) {
             <Link
               key={l.id}
               href={href(l.id)}
-              onClick={() => setOpen(false)}
+              onClick={(e) => {
+                setOpen(false);
+                click(l.id)?.(e);
+              }}
               aria-current={current === l.id ? "location" : undefined}
               style={{ transitionDelay: `${open ? 120 + i * 50 : 0}ms` }}
             >

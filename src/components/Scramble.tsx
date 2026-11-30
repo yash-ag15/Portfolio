@@ -17,7 +17,7 @@ export function ScrambleLink({
   children: string;
   className?: string;
   current?: boolean;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const textRef = useRef<HTMLSpanElement>(null);
   const timer = useRef<number>(0);
