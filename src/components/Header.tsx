@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { isHomePath, isSection, sectionHref } from "@/lib/routes";
+import { HOME, isSection } from "@/lib/routes";
 import { setTheme } from "@/lib/theme";
 import { CommandPalette, openPalette } from "./CommandPalette";
 import { ScrambleLink } from "./Scramble";
@@ -27,7 +27,7 @@ const links = [
 /** Floating header bar. On the home page it highlights the section you're reading. */
 export function Header({ name }: { name: string }) {
   const pathname = usePathname();
-  const home = isHomePath(pathname);
+  const home = pathname === HOME;
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -64,9 +64,10 @@ export function Header({ name }: { name: string }) {
   }, [home]);
 
   const current = home ? section : pathname.startsWith("/projects") ? "projects" : null;
-  // Sections scroll in place on the home page (URL becomes e.g. /about); Projects opens /projects.
-  const href = (id: string) => (isSection(id) ? sectionHref(id) : `/${id}`);
-  const click = (id: string) => (isSection(id) ? sectionClick(id) : undefined);
+  // Projects is the only link with its own page. The rest scroll the home page,
+  // and the address stays "/".
+  const href = (id: string) => (id === "projects" ? "/projects" : HOME);
+  const click = (id: string) => (id !== "projects" && isSection(id) ? sectionClick(id) : undefined);
 
   return (
     <>

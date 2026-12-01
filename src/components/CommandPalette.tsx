@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { projectHref } from "@/lib/projects";
-import { isHomePath, jumpToSection, sectionHref, type SectionId } from "@/lib/routes";
+import { HOME, queueSection, scrollToSection, type SectionId } from "@/lib/routes";
 import { toggleTheme } from "@/lib/theme";
 
 type Command = { id: string; group: string; label: string; hint?: string; run: () => void | "keep-open" };
@@ -47,8 +47,11 @@ export function CommandPalette() {
 
   const commands = useMemo<Command[]>(() => {
     const goSection = (id: SectionId) => () => {
-      if (isHomePath(pathname)) jumpToSection(id);
-      else router.push(sectionHref(id));
+      if (pathname === HOME) scrollToSection(id);
+      else {
+        queueSection(id);
+        router.push(HOME);
+      }
     };
     const external = (href: string) => () => void window.open(href, "_blank", "noopener");
     return [

@@ -21,7 +21,6 @@ import { Tilt } from "@/components/Tilt";
 import { Timeline } from "@/components/Timeline";
 import { site } from "@/data/site";
 import { initials } from "@/lib/initials";
-import type { SectionId } from "@/lib/routes";
 
 const fullName = `${site.name.first} ${site.name.last}`;
 const NAME_BASE = { wdth: 100, wght: 650 };
@@ -59,8 +58,8 @@ function Section({
   );
 }
 
-/** The one-page portfolio. Rendered at "/" and at each section URL, e.g. /about. */
-export function HomePage({ section }: { section?: SectionId }) {
+/** The one-page portfolio, at "/". */
+export function HomePage() {
   return (
     <div className="site">
       <Loader />
@@ -69,7 +68,7 @@ export function HomePage({ section }: { section?: SectionId }) {
       </SectionLink>
       <Header name={fullName} />
       <ScrollReveal />
-      <SectionScroll section={section} />
+      <SectionScroll />
 
       <main id="top" className="page">
         <section className="intro" aria-label="Introduction">

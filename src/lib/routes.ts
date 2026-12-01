@@ -2,20 +2,14 @@
 export const HOME = "/";
 
 /**
- * Home-page sections that have their own URL, e.g. /about. Each one renders the
- * same one-page portfolio and scrolls to that section. Projects isn't here:
- * /projects is its own page.
+ * Sections of the home page. They have no URL of their own: on the home page a
+ * link scrolls to them and the address stays "/". Only Projects has its own
+ * page, at /projects.
  */
-export const SECTION_IDS = ["about", "experience", "achievements", "education", "skills", "terminal", "contact"] as const;
+export const SECTION_IDS = ["about", "projects", "experience", "achievements", "education", "skills", "terminal", "contact"] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 
-export const isSection = (id: string): id is SectionId => (SECTION_IDS as readonly string[]).includes(id);
-
-/** URL of a section, e.g. sectionHref("about") → "/about". */
-export const sectionHref = (id: SectionId | null) => (id ? `/${id}` : HOME);
-
-/** "/" and every section URL show the home page. */
-export const isHomePath = (path: string) => path === HOME || isSection(path.slice(1));
+export const isSection = (id: string | null): id is SectionId => !!id && (SECTION_IDS as readonly string[]).includes(id);
 
 /** Scrolls to a section, or to the top for null. Smoothness comes from the CSS. */
 export function scrollToSection(id: SectionId | null, behavior?: ScrollBehavior) {
@@ -23,9 +17,27 @@ export function scrollToSection(id: SectionId | null, behavior?: ScrollBehavior)
   else document.getElementById(id)?.scrollIntoView({ behavior });
 }
 
-/** On the home page: scroll to a section and show its URL, without reloading. */
-export function jumpToSection(id: SectionId | null) {
-  scrollToSection(id);
-  const url = sectionHref(id);
-  if (window.location.pathname !== url) window.history.pushState(null, "", url);
+// Coming from another page (e.g. /projects), the section to scroll to is handed
+// to the home page here rather than in the URL.
+const PENDING = "scroll-to-section";
+
+/** Remember a section for the home page to scroll to once it opens. */
+export function queueSection(id: SectionId | null) {
+  try {
+    if (id) sessionStorage.setItem(PENDING, id);
+    else sessionStorage.removeItem(PENDING);
+  } catch {
+    /* storage blocked: the home page just opens at the top */
+  }
+}
+
+/** The section queued by queueSection, cleared once read. */
+export function takeQueuedSection(): SectionId | null {
+  try {
+    const id = sessionStorage.getItem(PENDING);
+    sessionStorage.removeItem(PENDING);
+    return isSection(id) ? id : null;
+  } catch {
+    return null;
+  }
 }
