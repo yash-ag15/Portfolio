@@ -101,23 +101,23 @@ export const site = {
   // Empty = no background image. (The current image was supplied by you.)
   nameBackdrop: "/landing-bg.jpg",
   // Line under the name on the landing page.
-  tagline: "Building backend systems, SQL tools and AI-powered products.",
+  tagline: "Software engineer building backend systems and AI-powered products.",
   status: "Open to full-time roles and freelance work",
 
   // Wrap phrases in **double stars** to give them a marker highlight.
   intro:
-    "I build **backend systems**, **SQL optimization tools** and **AI-powered apps**, from REST APIs in Spring Boot to RAG pipelines on PostgreSQL and pgvector.",
-
+    "I build **backend systems** and bring **AI** into them, so products don't just store data, they **understand** it. And I make the **frontend** look good too, because great code deserves a great outfit.",
 
   about: [
-    "I'm a Computer Engineering student at Shri G. S. Institute of Technology and Science in Indore, and I like building software people actually use. My resume builder has helped students create more than 1,450 resumes, and Monofolio turns one profile into a portfolio, resume and dev card.",
-    "Most recently I interned at Remote DBA India, where I built a PostgreSQL index recommendation engine in TypeScript. I'm happiest where backend meets AI: SQL, search, retrieval and the APIs that tie them together.",
+    "I'm Yash, a Computer Engineering student at Shri G. S. Institute of Technology and Science in Indore, graduating in 2028. I enjoy owning a product end to end, from the database schema to the user interface.",
+    "In mid-2026 I interned at Remote DBA India, where I built a PostgreSQL index recommendation engine in TypeScript. It reads SQL workloads, checks them against existing indexes, and suggests the missing ones as ready-to-run SQL. I've also built Chat Hub, a real-time chat app on Spring Boot and WebSockets, and owned the hybrid search layer behind meetAI, a RAG project on pgvector.",
+    "I recently built Monofolio, a platform that turns one profile into a portfolio website, an ATS-ready resume and a dev card. Before that, my College Resume Builder helped students create more than 1,450 resumes. Away from projects, I solve problems on LeetCode and CodeChef.",
   ],
 
   facts: [
     { label: "Based in", value: "Indore, India" },
     { label: "Studying", value: "B.Tech Computer Engineering" },
-    { label: "Currently", value: "Building Monofolio" },
+    { label: "Latest project", value: "Monofolio" },
     {
       label: "Away from the keyboard",
       value: "Anime and football. Always up for a One Piece theory discussion.",
