@@ -3072,3 +3072,175 @@ kbd {
   font-weight: 500;
   color: var(--graphite);
 }
+
+/* ─── /projects: zig-zag rows ─────────────────────────────
+   Screenshot and details alternate sides. Each screenshot is shown whole,
+   with a plain outline offset behind it and a dot pattern peeking out from
+   a corner. The text uses the same styles as the home page's featured project. */
+.projects-page {
+  --col: 1040px;
+}
+.showcase {
+  display: grid;
+  gap: clamp(3.5rem, 9vw, 6rem);
+  margin-top: 2rem;
+  padding: 1.5rem 0 1rem;
+  list-style: none;
+}
+.showcase-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+.showcase-row[data-side="right"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+}
+.showcase-row[data-side="right"] .showcase-media {
+  order: 2;
+}
+
+.showcase-media {
+  --offset: 1.25rem;
+  position: relative;
+  padding: 0 var(--offset) var(--offset) 0;
+}
+.showcase-row[data-side="right"] .showcase-media {
+  padding: 0 0 var(--offset) var(--offset);
+}
+.showcase-outline {
+  position: absolute;
+  inset: var(--offset) 0 0 var(--offset);
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: 14px;
+  transition: transform 600ms var(--ease);
+}
+.showcase-row[data-side="right"] .showcase-outline {
+  inset: var(--offset) var(--offset) 0 0;
+}
+.showcase-dots {
+  position: absolute;
+  top: calc(var(--offset) * -1);
+  left: calc(var(--offset) * -1);
+  width: 30%;
+  aspect-ratio: 4 / 3;
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 35%, transparent) 1px, transparent 1.3px);
+  background-size: 9px 9px;
+  transition: transform 600ms var(--ease);
+}
+.showcase-row[data-side="right"] .showcase-dots {
+  left: auto;
+  right: calc(var(--offset) * -1);
+}
+.showcase-frame {
+  position: relative;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--paper);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 600ms var(--ease),
+    box-shadow 400ms;
+}
+.showcase-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 700ms var(--ease);
+}
+.showcase-blank {
+  display: grid;
+  place-content: center;
+  gap: 0.4rem;
+  aspect-ratio: 16 / 9;
+  padding: 1.5rem;
+  background: var(--wash);
+  text-align: center;
+}
+.showcase-blank-name {
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.showcase-blank-note {
+  font-size: 0.875rem;
+  color: var(--graphite);
+}
+/* Hover: the screenshot lifts away from its outline. */
+.showcase-row:hover .showcase-frame {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow);
+}
+.showcase-row:hover .showcase-outline {
+  transform: translate(4px, 4px);
+}
+.showcase-row:hover .showcase-dots {
+  transform: translate(-4px, -4px);
+}
+.showcase-row[data-side="right"]:hover .showcase-frame {
+  transform: translate(4px, -4px);
+}
+.showcase-row[data-side="right"]:hover .showcase-outline {
+  transform: translate(-4px, 4px);
+}
+.showcase-row[data-side="right"]:hover .showcase-dots {
+  transform: translate(4px, -4px);
+}
+.showcase-frame:hover img {
+  transform: scale(1.02);
+}
+
+.showcase-body {
+  display: grid;
+  gap: 0.85rem;
+}
+.showcase-body .card-head {
+  margin-top: 0;
+}
+.showcase-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+@media (max-width: 760px) {
+  .showcase-row,
+  .showcase-row[data-side="right"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .showcase-row[data-side="right"] .showcase-media {
+    order: 0;
+  }
+  .showcase-media,
+  .showcase-row[data-side="right"] .showcase-media {
+    --offset: 0.75rem;
+    padding: 0 var(--offset) var(--offset) 0;
+  }
+  .showcase-row[data-side="right"] .showcase-outline {
+    inset: var(--offset) 0 0 var(--offset);
+  }
+  .showcase-dots {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-frame,
+  .showcase-frame img,
+  .showcase-outline,
+  .showcase-dots {
+    transition: none;
+  }
+  .showcase-row:hover .showcase-frame,
+  .showcase-row:hover .showcase-outline,
+  .showcase-row:hover .showcase-dots,
+  .showcase-frame:hover img {
+    transform: none;
+  }
+}
