@@ -124,7 +124,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       <footer className="footer">
         <div className="footer-bottom">
-          <p>© {fullName}. Built with Next.js.</p>
+          <p>© {fullName}</p>
           <span />
           <Link href="/projects">All projects</Link>
         </div>

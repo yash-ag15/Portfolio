@@ -41,7 +41,7 @@ export default function ProjectsPage() {
 
       <footer className="footer">
         <div className="footer-bottom">
-          <p>© {fullName}. Built with Next.js.</p>
+          <p>© {fullName}</p>
           <span />
           <Link href={HOME}>Back to home</Link>
         </div>

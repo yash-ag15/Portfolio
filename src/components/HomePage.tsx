@@ -258,7 +258,7 @@ export function HomePage() {
           <SocialIcons email={site.email} socials={site.socials} />
         </div>
         <div className="footer-bottom">
-          <p>© {fullName}. Built with Next.js.</p>
+          <p>© {fullName}</p>
           <p className="footer-time">
             <LocalTime timezone={site.timezone} /> IST
           </p>
